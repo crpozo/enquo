@@ -189,3 +189,31 @@
   --bg-2: #FFFFFF;
   --bg-3: #F4F4F8;
 }
+
+/* ---------- Case studies in light mode (client revision 1) ---------- */
+/* The white-to-lilac metric and the lilac links were drawn for the dark
+   canvas; on the light one they take the ink and the deep purple. */
+:root[data-theme="light"] .ccard__metric {
+  background: linear-gradient(90deg, #0F0F18, #6D28D9);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+:root[data-theme="light"] .ccard__cta,
+:root[data-theme="light"] .cd-next__cta,
+:root[data-theme="light"] .cd-next__metric { color: #6D28D9; }
+
+/* The case hero keeps its dark canvas in light mode, so everything inside
+   it reads the dark-theme tokens again. */
+:root[data-theme="light"] .cd-hero {
+  --ink:        #F4F4F7;
+  --ink-2:      #C6C6D0;
+  --ink-3:      #A3A3B2;
+  --muted:      #A3A3B2;
+  --muted-2:    #8A8A98;
+  --hairline:   rgba(255,255,255,0.08);
+  --hairline-2: rgba(255,255,255,0.14);
+  --purple-400: #A78BFA;
+  --purple-200: #C7B6FF;
+  color: var(--ink);
+}
+:root[data-theme="light"] .cd-ba__col--after .cd-label { color: #0F766E; }
