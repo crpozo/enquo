@@ -1,11 +1,9 @@
-import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { useReveal } from "../hooks/useReveal";
 import { useParallax } from "../hooks/useParallax";
 import { useLang } from "../i18n/lang";
 import { FinalCTA } from "../components/sections/FinalCTA";
-import { StageHero } from "../components/sections/StageHero";
 import { PlatformsStrip } from "../components/sections/PlatformsStrip";
 import { PageHeroArt } from "../components/sections/PageHeroArt";
 import { DISCOVER, ENABLERS, STAGES, SERVICE_COMBOS, type Stage } from "../data/services";
@@ -49,107 +47,45 @@ function OperatingModel({ stages }: { stages: Stage[] }) {
 }
 
 /* ============================================================
-   Stage sections — colour-led, capability rows (no boxes)
+   Stage sections — colour-led, all in the Discover layout
    ============================================================ */
-/** Rows stay dimmed until the scroll brings them into the upper three
- *  quarters of the viewport, then light up. State lives in data attributes
- *  (`data-focusing` / `data-lit`) so React re-renders don't wipe it. */
-function useRowFocus(listRef: React.RefObject<HTMLOListElement | null>) {
-  useEffect(() => {
-    const list = listRef.current;
-    if (!list) return;
-    const rows = Array.from(list.children) as HTMLElement[];
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-      rows.forEach((r) => { r.dataset.lit = ""; });
-      return;
-    }
-    list.dataset.focusing = "";
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => {
-        const row = e.target as HTMLElement;
-        if (e.isIntersecting) row.dataset.lit = "";
-        else delete row.dataset.lit;
-      }),
-      { rootMargin: "0px 0px -25% 0px" },
-    );
-    rows.forEach((r) => io.observe(r));
-    return () => io.disconnect();
-  }, [listRef]);
-}
-
-/**
- * Capabilities — borderless: plain text on the page, with one soft,
- * heavily blurred glow in the stage tone behind the grid that glides to
- * whichever capability is hovered or focused.
- */
-function CapabilityRows({ stage }: { stage: Stage }) {
-  const { t } = useLang();
-  const listRef = useRef<HTMLOListElement | null>(null);
-  const itemRefs = useRef<Array<HTMLLIElement | null>>([]);
-  const glowRef = useRef<HTMLDivElement | null>(null);
-  const [hovered, setHovered] = useState<number | null>(null);
-  useRowFocus(listRef);
-
-  // Move the glow onto the hovered item (it keeps its last spot while fading out).
-  useEffect(() => {
-    const glow = glowRef.current;
-    const item = hovered === null ? null : itemRefs.current[hovered];
-    if (!glow || !item) return;
-    glow.style.width = `${item.offsetWidth}px`;
-    glow.style.height = `${item.offsetHeight}px`;
-    glow.style.transform = `translate(${item.offsetLeft}px, ${item.offsetTop}px)`;
-  }, [hovered]);
-
-  return (
-    <div className="svc-rows">
-      <span className="svc-rows__label">{t("Capabilities")}</span>
-      <div className={"svc-rows__stage" + (hovered !== null ? " is-glowing" : "")}>
-        <div className="svc-rows__glow" ref={glowRef} aria-hidden="true" />
-        <ol className="svc-rows__list" ref={listRef} onMouseLeave={() => setHovered(null)}>
-          {stage.cards.map((c, i) => (
-            <li
-              className={"svc-row" + (hovered === i ? " is-hovered" : "")}
-              key={c.title}
-              ref={(el) => { itemRefs.current[i] = el; }}
-              onMouseEnter={() => setHovered(i)}
-              onFocus={() => setHovered(i)}
-              onBlur={() => setHovered(null)}
-            >
-              <div className="svc-row__main">
-                <h3 className="svc-row__title">{c.title}</h3>
-                <p className="svc-row__outcome">{c.outcome}</p>
-                <ul className="svc-row__when" aria-label={t("When to buy")}>
-                  {c.triggers.map((x) => <li key={x}>{x}</li>)}
-                </ul>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
-  );
-}
-
+/** Design / Build / Run on the overview: image, statement, copy and phase
+ *  outcome, like Discover. The capabilities are named here and described on
+ *  the stage's own page (/services/<slug>). */
 function StageSection({ stage }: { stage: Stage }) {
   const ref = useReveal<HTMLDivElement>();
   const { t } = useLang();
   return (
-    <section className="page-stage svc-stage section" id={stage.tag.toLowerCase()} data-stage={stage.tag} data-tone={TONE[stage.tag]}>
+    <section className="page-stage svc-stage svc-stage--discover section" id={stage.tag.toLowerCase()} data-stage={stage.tag} data-tone={TONE[stage.tag]}>
       <div className="px-glow px-glow--stage" data-parallax="0.08" aria-hidden="true" />
       <div className="wrap-lg">
         <div className="svc-stage__head">
           <h2 className="svc-stage__verb">{t(stage.tag)}</h2>
         </div>
-        <StageHero stage={stage} />
-        <div className="svc-stage__grid reveal" ref={ref}>
-          <div className="svc-stage__intro">
+        <div className="svc-discover reveal" ref={ref}>
+          {stage.media && (
+            <figure className="svc-discover__media" aria-hidden="true">
+              <img src={import.meta.env.BASE_URL + stage.media.src} alt="" loading="lazy" />
+            </figure>
+          )}
+          <div className="svc-discover__body">
+            <p className="svc-discover__statement">{stage.statement}</p>
             <p className="svc-stage__copy">{stage.copy}</p>
             <div className="svc-stage__outcome">
               <span className="svc-stage__outcome-label">{t("Phase outcome")}</span>
               <p>{stage.phaseOutcome}</p>
             </div>
+            <div className="svc-stage__caps">
+              <span className="svc-stage__outcome-label">{t("Capabilities")}</span>
+              <ul className="svc-discover__outcomes">
+                {stage.cards.map((c) => <li key={c.title}>{c.title}</li>)}
+              </ul>
+            </div>
+            <Link className="svc-stage__more" to={`/services/${stage.slug}`}>
+              {t(`Explore ${stage.tag}`)}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+            </Link>
           </div>
-          <CapabilityRows stage={stage} />
         </div>
       </div>
     </section>

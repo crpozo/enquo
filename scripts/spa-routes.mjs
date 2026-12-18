@@ -24,6 +24,7 @@ const slugs = (file) => {
 // Keep in sync with the route table in src/main.tsx.
 const pages = [
   "services",
+  ...slugs("services.ts").map((s) => `services/${s}`),
   "industries",
   "case-studies",
   ...slugs("cases.ts").map((s) => `case-studies/${s}`),

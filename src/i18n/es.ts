@@ -101,8 +101,8 @@ export const ES: Record<string, string> = {
   "Build with operators involved from day one.": "Construir con los operadores involucrados desde el primer día.",
   "Stay accountable for what happens in production.": "Seguir siendo responsables de lo que pasa en producción.",
   "Business Architecture": "Arquitectura de negocio",
-  "Capabilities, processes and ownership mapped so technology decisions follow the business, not the reverse.":
-    "Capacidades, procesos y responsables mapeados para que las decisiones tecnológicas sigan al negocio, y no al revés.",
+  "Capabilities, processes, and ownership mapped so technology decisions follow the business.":
+    "Capacidades, procesos y responsables mapeados para que las decisiones tecnológicas sigan al negocio.",
   "Business and IT describe the same operation differently": "Negocio y TI describen la misma operación de forma distinta",
   "Investments are approved without a capability map": "Las inversiones se aprueban sin un mapa de capacidades",
   "Reorganisation or merger changes who owns what": "Una reorganización o fusión cambia quién es dueño de qué",
@@ -225,7 +225,8 @@ export const ES: Record<string, string> = {
   "New tech investment with unclear ROI": "Nueva inversión tecnológica con un ROI poco claro",
   "Org-wide transformation kickoff": "Arranque de una transformación a nivel de toda la organización",
   "Enterprise Architecture": "Arquitectura empresarial",
-  "A production-ready architecture that reduces rework.": "Una arquitectura lista para producción que reduce el retrabajo.",
+  "A production-ready architecture designed to reduce rework and support execution.":
+    "Una arquitectura lista para producción, diseñada para reducir el retrabajo y sostener la ejecución.",
   "Past systems had to be rebuilt within 18 months": "Sistemas anteriores tuvieron que reconstruirse en menos de 18 meses",
   "Multiple vendors propose conflicting approaches": "Varios proveedores proponen enfoques contradictorios",
   "New platform spans more than 3 integrations": "La nueva plataforma abarca más de 3 integraciones",
@@ -252,8 +253,8 @@ export const ES: Record<string, string> = {
   "Manual exports between systems are a daily ritual": "Las exportaciones manuales entre sistemas son un ritual diario",
   "Acquisition or merger requires consolidation": "Una adquisición o fusión exige consolidar",
   "Application Development": "Desarrollo de aplicaciones",
-  "Software shipped to production by the team that will operate it.":
-    "Software llevado a producción por el mismo equipo que lo va a operar.",
+  "Software built for production by the team that will operate it.":
+    "Software construido para producción por el mismo equipo que lo va a operar.",
   "Critical workflows still live in spreadsheets": "Los flujos críticos siguen viviendo en hojas de cálculo",
   "Off-the-shelf tools can't carry the core process": "Las herramientas estándar no soportan el proceso central",
   "Previous builds arrived without owners": "Los desarrollos anteriores llegaron sin dueño",
@@ -264,7 +265,8 @@ export const ES: Record<string, string> = {
   "Audit findings cite manual steps": "Los hallazgos de auditoría señalan pasos manuales",
   "Volume growth is outpacing headcount": "El volumen crece más rápido que la plantilla",
   "Platform Engineering": "Ingeniería de plataformas",
-  "Platforms that remain stable well beyond go-live.": "Plataformas que siguen estables mucho después del go-live.",
+  "Platforms designed to remain stable well beyond go-live.":
+    "Plataformas diseñadas para seguir estables mucho después del go-live.",
   "Last platform required hotfixes in week one": "La última plataforma necesitó hotfixes en la primera semana",
   "On-call rotation is unsustainable": "La rotación de guardias es insostenible",
   "Scale-up event is on the roadmap": "Hay un evento de escalado en la hoja de ruta",
@@ -279,30 +281,31 @@ export const ES: Record<string, string> = {
     "el tiempo medio de recuperación se reduce 71 % bajo nuestra responsabilidad",
   "Mean time to recovery under our ownership.": "Tiempo medio de recuperación bajo nuestra responsabilidad.",
   "Managed Services": "Servicios gestionados",
-  "An accountable team that keeps applications, infrastructure and quality healthy day to day (AMS · IMS · QMS).":
+  "An accountable team that keeps applications, infrastructure, and quality healthy day to day (AMS · IMS · QMS).":
     "Un equipo responsable que mantiene sanas las aplicaciones, la infraestructura y la calidad día a día (AMS · IMS · QMS).",
   "Internal team can't sustain after-hours coverage": "El equipo interno no puede sostener la cobertura fuera de horario",
   "Vendors point fingers when incidents happen": "Los proveedores se culpan entre sí cuando hay incidentes",
   "Cost of downtime exceeds cost of operations": "El costo de la caída supera el costo de la operación",
   "Analytics": "Analítica",
-  "Decision-grade dashboards leadership actually trusts.": "Tableros para decidir en los que la dirección realmente confía.",
+  "Decision-grade dashboards leadership can rely on.":
+    "Tableros para decidir en los que la dirección puede apoyarse.",
   "Board reviews are blocked on data reconciliation": "Las revisiones de directorio se bloquean por la conciliación de datos",
   "Numbers in the deck don't match the system": "Los números de la presentación no coinciden con el sistema",
   "Each team brings its own version of the truth": "Cada equipo trae su propia versión de la verdad",
   "Reliability Engineering": "Ingeniería de confiabilidad",
-  "Operational resilience engineered in, not patched on after the incident.":
-    "Resiliencia operativa diseñada desde el inicio, no parchada después del incidente.",
+  "Operational resilience engineered in, not patched in after an incident.":
+    "Resiliencia operativa diseñada desde el inicio, no parchada después de un incidente.",
   "Regression bugs hit production": "Los errores de regresión llegan a producción",
   "Recovery depends on the one engineer who remembers": "La recuperación depende del único ingeniero que se acuerda",
   "Peak events are scheduled; confidence isn't": "Los picos están programados; la confianza no",
   "AI Operations": "Operaciones de IA",
-  "Models monitored, governed and improving in production — with humans in the loop.":
+  "Models monitored, governed, and improving in production — with humans in the loop.":
     "Modelos monitoreados, gobernados y mejorando en producción, con personas en el circuito.",
   "Nobody watches the model after launch": "Nadie vigila el modelo después del lanzamiento",
   "Drift erodes accuracy quarter over quarter": "La deriva erosiona la precisión trimestre a trimestre",
   "Automated decisions lack confidence thresholds": "Las decisiones automatizadas no tienen umbrales de confianza",
   "Governance": "Gobernanza",
-  "Definitions, lineage and SLAs everyone agrees on — data everyone trusts.":
+  "Definitions, lineage, and SLAs everyone agrees on — data everyone trusts.":
     "Definiciones, linaje y SLAs en los que todos están de acuerdo: datos en los que todos confían.",
   "Same KPI calculated 3 ways across the company": "El mismo KPI se calcula de 3 formas en la empresa",
   "Audit asks how a metric is derived": "Auditoría pregunta cómo se deriva una métrica",
@@ -1186,4 +1189,100 @@ export const ES: Record<string, string> = {
   "open pipeline · reconciled daily": "pipeline abierto · conciliado a diario",
   "Decision adoption": "Adopción de decisiones",
   "leadership on the same numbers": "de la dirección con los mismos números",
+
+  /* ---- Service pages: Design / Build / Run (client revision 1) ---- */
+  "We translate business priorities into the strategy, processes, and architecture needed to move into execution. By bringing business and technology together early, we help teams make informed decisions and establish a clear direction for what comes next.":
+    "Traducimos las prioridades del negocio en la estrategia, los procesos y la arquitectura necesarios para pasar a la ejecución. Al unir negocio y tecnología desde el inicio, ayudamos a los equipos a tomar decisiones informadas y a fijar una dirección clara para lo que sigue.",
+  "A clearer direction for better decisions.":
+    "Una dirección más clara para decidir mejor.",
+  "Technology initiatives work best when business priorities, processes, and technical decisions move in the same direction.":
+    "Las iniciativas tecnológicas funcionan mejor cuando las prioridades del negocio, los procesos y las decisiones técnicas avanzan en la misma dirección.",
+  "Our Design capabilities help businesses understand where they are, identify what needs to change, and define a practical path forward.":
+    "Nuestras capacidades de Diseño ayudan a las empresas a entender dónde están, identificar qué debe cambiar y definir un camino práctico para avanzar.",
+  "Align leadership and technical teams around shared priorities.":
+    "Alinear a la dirección y a los equipos técnicos en torno a prioridades compartidas.",
+  "Make technology investments with a clearer understanding of business needs.":
+    "Invertir en tecnología entendiendo mejor las necesidades del negocio.",
+  "Understand how business capabilities, processes, and systems fit together.":
+    "Entender cómo encajan las capacidades, los procesos y los sistemas del negocio.",
+  "Identify opportunities to improve how work flows across the organization.":
+    "Identificar oportunidades para mejorar cómo fluye el trabajo en la organización.",
+  "Turn transformation priorities into a roadmap teams can execute.":
+    "Convertir las prioridades de transformación en una hoja de ruta que los equipos puedan ejecutar.",
+  "We bring together five capabilities to help businesses define the right direction before moving into execution.":
+    "Reunimos cinco capacidades para ayudar a las empresas a definir la dirección correcta antes de pasar a la ejecución.",
+  "We work with established technology platforms and tools to support the analysis, architecture, and planning behind business transformation.":
+    "Trabajamos con plataformas y herramientas tecnológicas consolidadas para sostener el análisis, la arquitectura y la planificación detrás de la transformación del negocio.",
+  "Ready to move from direction to execution?":
+    "¿Listo para pasar de la dirección a la ejecución?",
+  "Once the direction is clear, the next step is bringing it to life. Explore how Enquo builds and integrates the technology businesses need.":
+    "Con la dirección clara, el siguiente paso es hacerla realidad. Explora cómo Enquo construye e integra la tecnología que las empresas necesitan.",
+  "Explore Build":
+    "Explora Construcción",
+  "Our engineers, data scientists, and SREs work together to build and integrate the applications, data systems, automation, and AI businesses need. We consider how technology will work in production from the very beginning.":
+    "Nuestros ingenieros, científicos de datos y SREs trabajan juntos para construir e integrar las aplicaciones, los sistemas de datos, la automatización y la IA que las empresas necesitan. Pensamos en cómo funcionará la tecnología en producción desde el primer momento.",
+  "Technology built around real business needs.":
+    "Tecnología construida alrededor de necesidades reales del negocio.",
+  "Building technology is about more than getting a solution up and running. It needs to connect with existing systems, support the way people work, and adapt as the business evolves.":
+    "Construir tecnología es más que poner una solución en marcha. Tiene que conectarse con los sistemas existentes, acompañar la forma en que trabaja la gente y adaptarse a medida que el negocio evoluciona.",
+  "Our Build capabilities bring together engineering, data, and automation to turn business needs into working technology.":
+    "Nuestras capacidades de Construcción reúnen ingeniería, datos y automatización para convertir las necesidades del negocio en tecnología que funciona.",
+  "Connect information across applications and systems.":
+    "Conectar la información entre aplicaciones y sistemas.",
+  "Reduce manual work through more consistent workflows.":
+    "Reducir el trabajo manual con flujos más consistentes.",
+  "Develop applications that support the way your business operates.":
+    "Desarrollar aplicaciones que acompañen la forma en que opera tu negocio.",
+  "Build technology that can adapt as business needs grow.":
+    "Construir tecnología que se adapte a medida que crecen las necesidades del negocio.",
+  "Bring AI initiatives closer to real business operations.":
+    "Acercar las iniciativas de IA a la operación real del negocio.",
+  "We combine engineering and technology expertise across five capabilities.":
+    "Combinamos experiencia en ingeniería y tecnología en cinco capacidades.",
+  "We work with technologies and platforms across application development, data engineering, integration, cloud infrastructure, automation, and AI.":
+    "Trabajamos con tecnologías y plataformas de desarrollo de aplicaciones, ingeniería de datos, integración, infraestructura en la nube, automatización e IA.",
+  "Built and ready for what comes next?":
+    "¿Construido y listo para lo que sigue?",
+  "Once technology is in production, it needs ongoing attention. Explore how Enquo operates, supports, and improves the systems businesses depend on.":
+    "Cuando la tecnología está en producción, necesita atención continua. Explora cómo Enquo opera, da soporte y mejora los sistemas de los que dependen las empresas.",
+  "Explore Run":
+    "Explora Operación",
+  "Enquo stays accountable after go-live, operating and improving the systems the business depends on. From managed services to reliability engineering and data governance, we help technology remain reliable, measurable, and supported over time.":
+    "Enquo sigue siendo responsable después del go-live, operando y mejorando los sistemas de los que depende el negocio. De los servicios gestionados a la ingeniería de confiabilidad y el gobierno de datos, ayudamos a que la tecnología siga siendo confiable, medible y con soporte en el tiempo.",
+  "Technology needs to keep delivering.":
+    "La tecnología tiene que seguir dando resultados.",
+  "Going live is an important milestone, but it is not the end of the work. Systems need to be monitored, maintained, and improved as business demands change.":
+    "Salir a producción es un hito importante, pero no es el final del trabajo. Los sistemas necesitan monitoreo, mantenimiento y mejora a medida que cambian las demandas del negocio.",
+  "Our Run capabilities help businesses maintain reliable operations, make better use of their data, and keep their technology performing over time.":
+    "Nuestras capacidades de Operación ayudan a las empresas a mantener operaciones confiables, aprovechar mejor sus datos y sostener el rendimiento de su tecnología en el tiempo.",
+  "Keep critical applications and infrastructure reliable and available.":
+    "Mantener confiables y disponibles las aplicaciones y la infraestructura críticas.",
+  "Give teams access to consistent, trustworthy information.":
+    "Dar a los equipos acceso a información consistente y confiable.",
+  "Improve visibility into system performance and operational health.":
+    "Mejorar la visibilidad del rendimiento de los sistemas y la salud operativa.",
+  "Identify and address issues that could affect business operations.":
+    "Identificar y resolver problemas que podrían afectar la operación del negocio.",
+  "Keep data and AI capabilities monitored, governed, and improving over time.":
+    "Mantener las capacidades de datos e IA monitoreadas, gobernadas y en mejora continua.",
+  "We bring together five capabilities to support the ongoing performance and reliability of business technology.":
+    "Reunimos cinco capacidades para sostener el rendimiento y la confiabilidad continuos de la tecnología del negocio.",
+  "We work with technologies that support monitoring, analytics, service management, data governance, and the ongoing operation of business systems.":
+    "Trabajamos con tecnologías que sostienen el monitoreo, la analítica, la gestión de servicios, el gobierno de datos y la operación continua de los sistemas del negocio.",
+  "What's next for your technology?":
+    "¿Qué sigue para tu tecnología?",
+  "Technology evolves, and business priorities change with it. When it's time to rethink your direction, Enquo can help you define the next steps.":
+    "La tecnología evoluciona y las prioridades del negocio cambian con ella. Cuando llegue el momento de replantear tu dirección, Enquo puede ayudarte a definir los siguientes pasos.",
+  "Explore Design":
+    "Explora Diseño",
+  "How this helps your business":
+    "Cómo ayuda esto a tu negocio",
+  "Our capabilities":
+    "Nuestras capacidades",
+  "All services":
+    "Todos los servicios",
+  "Next stage":
+    "Siguiente etapa",
+  "Explore":
+    "Explora",
 };

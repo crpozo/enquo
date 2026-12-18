@@ -31,6 +31,26 @@ export type Stage = {
   /** Swap-in banner media; falls back to generated brand art when absent. */
   media?: StageMedia;
   cards: ServiceCard[];
+  /** URL segment of the stage's own page: /services/<slug>. */
+  slug: string;
+  /** Copy for the stage's own page (client revision 1). */
+  detail: StageDetail;
+};
+
+export type StageDetail = {
+  /** Hero paragraph under the statement. */
+  lead: string;
+  aboutTitle: string;
+  about: string[];
+  /** "How this helps your business". */
+  benefits: string[];
+  capabilitiesIntro: string;
+  platformsCopy: string;
+  /** Closing invitation into the next stage of the cycle. */
+  next: { slug: string; question: string; copy: string; cta: string };
+  /** Background video for the hero ("services/design.mp4"); the stage image
+   *  stands in until one is set. */
+  video?: string;
 };
 
 /** Discover — the optional entry phase before the lifecycle (deck p.12).
@@ -53,6 +73,33 @@ export const STAGES: Stage[] = [
   {
     num: "02",
     tag: "Design",
+    slug: "design",
+    detail: {
+      lead:
+        "We translate business priorities into the strategy, processes, and architecture needed to move into execution. By bringing business and technology together early, we help teams make informed decisions and establish a clear direction for what comes next.",
+      aboutTitle: "A clearer direction for better decisions.",
+      about: [
+        "Technology initiatives work best when business priorities, processes, and technical decisions move in the same direction.",
+        "Our Design capabilities help businesses understand where they are, identify what needs to change, and define a practical path forward.",
+      ],
+      benefits: [
+        "Align leadership and technical teams around shared priorities.",
+        "Make technology investments with a clearer understanding of business needs.",
+        "Understand how business capabilities, processes, and systems fit together.",
+        "Identify opportunities to improve how work flows across the organization.",
+        "Turn transformation priorities into a roadmap teams can execute.",
+      ],
+      capabilitiesIntro:
+        "We bring together five capabilities to help businesses define the right direction before moving into execution.",
+      platformsCopy:
+        "We work with established technology platforms and tools to support the analysis, architecture, and planning behind business transformation.",
+      next: {
+        slug: "build",
+        question: "Ready to move from direction to execution?",
+        copy: "Once the direction is clear, the next step is bringing it to life. Explore how Enquo builds and integrates the technology businesses need.",
+        cta: "Explore Build",
+      },
+    },
     statement: "Design with production in mind from the start.",
     promise: "Turn priorities into a production-ready plan.",
     copy:
@@ -76,7 +123,7 @@ export const STAGES: Stage[] = [
       {
         title: "Business Architecture",
         outcome:
-          "Capabilities, processes and ownership mapped so technology decisions follow the business, not the reverse.",
+          "Capabilities, processes, and ownership mapped so technology decisions follow the business.",
         triggers: [
           "Business and IT describe the same operation differently",
           "Investments are approved without a capability map",
@@ -85,7 +132,7 @@ export const STAGES: Stage[] = [
       },
       {
         title: "Enterprise Architecture",
-        outcome: "A production-ready architecture that reduces rework.",
+        outcome: "A production-ready architecture designed to reduce rework and support execution.",
         triggers: [
           "Past systems had to be rebuilt within 18 months",
           "Multiple vendors propose conflicting approaches",
@@ -117,6 +164,32 @@ export const STAGES: Stage[] = [
   {
     num: "03",
     tag: "Build",
+    slug: "build",
+    detail: {
+      lead:
+        "Our engineers, data scientists, and SREs work together to build and integrate the applications, data systems, automation, and AI businesses need. We consider how technology will work in production from the very beginning.",
+      aboutTitle: "Technology built around real business needs.",
+      about: [
+        "Building technology is about more than getting a solution up and running. It needs to connect with existing systems, support the way people work, and adapt as the business evolves.",
+        "Our Build capabilities bring together engineering, data, and automation to turn business needs into working technology.",
+      ],
+      benefits: [
+        "Connect information across applications and systems.",
+        "Reduce manual work through more consistent workflows.",
+        "Develop applications that support the way your business operates.",
+        "Build technology that can adapt as business needs grow.",
+        "Bring AI initiatives closer to real business operations.",
+      ],
+      capabilitiesIntro: "We combine engineering and technology expertise across five capabilities.",
+      platformsCopy:
+        "We work with technologies and platforms across application development, data engineering, integration, cloud infrastructure, automation, and AI.",
+      next: {
+        slug: "run",
+        question: "Built and ready for what comes next?",
+        copy: "Once technology is in production, it needs ongoing attention. Explore how Enquo operates, supports, and improves the systems businesses depend on.",
+        cta: "Explore Run",
+      },
+    },
     statement: "Build with operators involved from day one.",
     promise: "Bring the right technical teams together to deliver.",
     copy:
@@ -140,7 +213,7 @@ export const STAGES: Stage[] = [
       {
         title: "Application Development",
         outcome:
-          "Software shipped to production by the team that will operate it.",
+          "Software built for production by the team that will operate it.",
         triggers: [
           "Critical workflows still live in spreadsheets",
           "Off-the-shelf tools can't carry the core process",
@@ -159,7 +232,7 @@ export const STAGES: Stage[] = [
       },
       {
         title: "Platform Engineering & DevOps",
-        outcome: "Platforms that remain stable well beyond go-live.",
+        outcome: "Platforms designed to remain stable well beyond go-live.",
         triggers: [
           "Last platform required hotfixes in week one",
           "On-call rotation is unsustainable",
@@ -181,6 +254,33 @@ export const STAGES: Stage[] = [
   {
     num: "04",
     tag: "Run",
+    slug: "run",
+    detail: {
+      lead:
+        "Enquo stays accountable after go-live, operating and improving the systems the business depends on. From managed services to reliability engineering and data governance, we help technology remain reliable, measurable, and supported over time.",
+      aboutTitle: "Technology needs to keep delivering.",
+      about: [
+        "Going live is an important milestone, but it is not the end of the work. Systems need to be monitored, maintained, and improved as business demands change.",
+        "Our Run capabilities help businesses maintain reliable operations, make better use of their data, and keep their technology performing over time.",
+      ],
+      benefits: [
+        "Keep critical applications and infrastructure reliable and available.",
+        "Give teams access to consistent, trustworthy information.",
+        "Improve visibility into system performance and operational health.",
+        "Identify and address issues that could affect business operations.",
+        "Keep data and AI capabilities monitored, governed, and improving over time.",
+      ],
+      capabilitiesIntro:
+        "We bring together five capabilities to support the ongoing performance and reliability of business technology.",
+      platformsCopy:
+        "We work with technologies that support monitoring, analytics, service management, data governance, and the ongoing operation of business systems.",
+      next: {
+        slug: "design",
+        question: "What's next for your technology?",
+        copy: "Technology evolves, and business priorities change with it. When it's time to rethink your direction, Enquo can help you define the next steps.",
+        cta: "Explore Design",
+      },
+    },
     statement: "Stay accountable for what happens in production.",
     promise: "Keep systems reliable, supported, and improving.",
     copy:
@@ -194,7 +294,7 @@ export const STAGES: Stage[] = [
       {
         title: "Managed Services",
         outcome:
-          "An accountable team that keeps applications, infrastructure and quality healthy day to day (AMS · IMS · QMS).",
+          "An accountable team that keeps applications, infrastructure, and quality healthy day to day (AMS · IMS · QMS).",
         triggers: [
           "Internal team can't sustain after-hours coverage",
           "Vendors point fingers when incidents happen",
@@ -203,7 +303,7 @@ export const STAGES: Stage[] = [
       },
       {
         title: "Analytics & Executive Intelligence",
-        outcome: "Decision-grade dashboards leadership actually trusts.",
+        outcome: "Decision-grade dashboards leadership can rely on.",
         triggers: [
           "Board reviews are blocked on data reconciliation",
           "Numbers in the deck don't match the system",
@@ -213,7 +313,7 @@ export const STAGES: Stage[] = [
       {
         title: "Reliability Engineering",
         outcome:
-          "Operational resilience engineered in, not patched on after the incident.",
+          "Operational resilience engineered in, not patched in after an incident.",
         triggers: [
           "Regression bugs hit production",
           "Recovery depends on the one engineer who remembers",
@@ -223,7 +323,7 @@ export const STAGES: Stage[] = [
       {
         title: "AI Operations & Optimization",
         outcome:
-          "Models monitored, governed and improving in production — with humans in the loop.",
+          "Models monitored, governed, and improving in production — with humans in the loop.",
         triggers: [
           "Nobody watches the model after launch",
           "Drift erodes accuracy quarter over quarter",
@@ -233,7 +333,7 @@ export const STAGES: Stage[] = [
       {
         title: "Data Trust & KPI Governance",
         outcome:
-          "Definitions, lineage and SLAs everyone agrees on — data everyone trusts.",
+          "Definitions, lineage, and SLAs everyone agrees on — data everyone trusts.",
         triggers: [
           "Same KPI calculated 3 ways across the company",
           "Audit asks how a metric is derived",
