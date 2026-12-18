@@ -227,3 +227,12 @@
 :root[data-theme="light"] .demo-block:hover { border-color: var(--chip-accent); }
 :root[data-theme="light"] .demo-node__x { color: #C6C6D0; }
 :root[data-theme="light"] .demo__flow-engine span { color: #5B21B6; border-color: rgba(91,33,182,0.45); }
+
+/* The intro overlay is always black, whatever the theme: keep its words
+   ("Human. Driven.") and the logo light instead of the light theme's ink. */
+:root[data-theme="light"] .intro {
+  --ink: #F4F4F7;
+  --ink-2: #C6C6D0;
+  --muted: #8A8A98;
+  color: #F4F4F7;
+}
