@@ -1293,4 +1293,9 @@ export const ES: Record<string, string> = {
   "Enter your email address": "Escribe tu correo electrónico",
   "Subscribe": "Suscribirme",
   "Explore Discover": "Explora Descubrir",
+
+  /* ---- Partnerships (client revision 1) ---- */
+  "See the results in our case studies": "Mira los resultados en nuestros casos de éxito",
+  "Tools": "Herramientas",
+  "we work with.": "con las que trabajamos.",
 };

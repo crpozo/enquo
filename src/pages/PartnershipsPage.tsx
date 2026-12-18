@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 
+import { CASES } from "../data/cases";
 import { PARTNERS } from "../data/partners";
 import { PageHeroArt } from "../components/sections/PageHeroArt";
+import { PlatformsStrip } from "../components/sections/PlatformsStrip";
 import { useReveal } from "../hooks/useReveal";
 import { useLang } from "../i18n/lang";
 
@@ -11,16 +13,18 @@ function PartnerMark({ name, logo }: { name: string; logo?: string }) {
 }
 
 /**
- * Partnerships — the platforms and companies Enquo works with, and the two
- * doors in: businesses looking for a partner, partners looking to join.
+ * Partnerships — the alliance partner with the case studies beside it, the
+ * band of tools Enquo works with, and the two doors in: businesses looking
+ * for a partner, partners looking to join.
  */
 export function PartnershipsPage() {
   const heroRef = useReveal<HTMLDivElement>();
-  const introRef = useReveal<HTMLDivElement>();
   const gridRef = useReveal<HTMLDivElement>();
   const ctaRef = useReveal<HTMLDivElement>();
   const { t, tr } = useLang();
-  const partners = tr(PARTNERS);
+  // Only the signed alliance is featured; the other platforms sit in the tools band.
+  const pega = tr(PARTNERS.find((p) => p.status === "partner")!);
+  const cases = tr(CASES);
 
   return (
     <div className="partners-page">
@@ -40,23 +44,6 @@ export function PartnershipsPage() {
         </div>
       </section>
 
-      <section className="section page-partners__intro" id="what-we-do">
-        <div className="wrap-lg">
-          <div className="page-partners__grid reveal" ref={introRef}>
-            <div>
-              <span className="page-partners__eyebrow">{t("What we do")}</span>
-              <h2 className="page-partners__title">
-                {t("We connect technology, expertise, and execution around")}{" "}
-                <em>{t("what your business needs.")}</em>
-              </h2>
-            </div>
-            <p className="page-partners__copy">
-              {t("Our partnerships extend Enquo’s capabilities across data, applications, AI, integration, and operations, giving teams access to the platforms and expertise needed at every stage of the technology lifecycle.")}
-            </p>
-          </div>
-        </div>
-      </section>
-
       <section className="section partners-list" id="partners">
         <div className="wrap-lg">
           <div className="sec-label">
@@ -64,42 +51,46 @@ export function PartnershipsPage() {
             <span>{t("Alliances, one per platform")}</span>
             <span className="dash" />
           </div>
-          <div className="partner-grid reveal" ref={gridRef}>
-            {partners.map((p, i) => (
-              <Link to={`/partnerships/${p.slug}`} className="partner-card" data-brand={p.slug} key={p.slug} style={{ transitionDelay: `${i * 100}ms` }}>
-                {/* Flash card: logo + status on the front, tagline + CTA on the
-                    back. It flips on hover / focus where a mouse is available;
-                    on touch and with reduced motion both faces show stacked. */}
-                <div className="partner-card__inner">
-                  <div className="partner-card__face partner-card__face--front">
-                    <div className="partner-card__head">
-                      <span className={"partner-card__status" + (p.status === "in-progress" ? " is-soon" : "")}>
-                        {p.status === "partner" ? t("Alliance partner") : t("Alliance in progress")}
-                      </span>
-                      <svg className="partner-card__flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3M18 3v3.7h-3.7M6 21v-3.7h3.7" />
-                      </svg>
-                    </div>
-                    <PartnerMark name={p.name} logo={p.logo} />
-                  </div>
-                  <div className="partner-card__face partner-card__face--back">
-                    <p className="partner-card__tagline">{p.tagline}</p>
-                    <span className="partner-card__cta">
-                      {t("About the alliance")}
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            ))}
-            <div className="partner-card partner-card--slot" aria-hidden="true">
-              <span className="partner-card__plus">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
+          {/* The alliance partner, featured, with the work beside it. */}
+          <div className="pfeat reveal" ref={gridRef}>
+            <Link to={`/partnerships/${pega.slug}`} className="pfeat__card" data-brand={pega.slug}>
+              <span className="partner-card__status">{t("Alliance partner")}</span>
+              <PartnerMark name={pega.name} logo={pega.logo} />
+              <p className="pfeat__tagline">{pega.tagline}</p>
+              <ul className="pfeat__caps">
+                {pega.capabilities.map((c) => <li key={c}>{c}</li>)}
+              </ul>
+              <span className="partner-card__cta">
+                {t("About the alliance")}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
               </span>
-              <span className="partner-card__slot-text">{t("More alliances on the way")}</span>
+            </Link>
+            <div className="pfeat__work">
+              <span className="ind2__proof-label">{t("See the results in our case studies")}</span>
+              <ul className="ind2__proof-list">
+                {cases.map((c) => (
+                  <li key={c.slug}>
+                    <Link to={`/case-studies/${c.slug}`} className="ind2__proof-item">
+                      <span className="ind2__proof-metric">{c.metricShort}</span>
+                      <span className="ind2__proof-title">{c.cardHeadline}</span>
+                      <span className="ind2__proof-arrow" aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link to="/case-studies" className="ind2__proof-item ind2__proof-item--more">
+                    <span className="ind2__proof-title">{t("Explore our case studies")}</span>
+                    <span className="ind2__proof-arrow" aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="page-tech section pfeat-tools" id="tools">
+        <PlatformsStrip label={<>{t("Tools")} <em>{t("we work with.")}</em></>} />
       </section>
 
       <section className="section page-partners__cta" id="contact">

@@ -922,3 +922,25 @@
   .indx__panel { min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .indx__panel { animation: none; } .indx__tab { transition: none; } }
+
+/* ============================================================
+   Partnerships · featured alliance + tools band (client revision 1)
+   ============================================================ */
+.pfeat { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(28px, 4vw, 64px); align-items: stretch; margin-top: 8px; }
+.pfeat__card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 22px;
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid var(--hairline-2); border-radius: 22px; background: var(--bg-2);
+  color: var(--ink); transition: border-color 200ms ease, transform 200ms ease;
+}
+.pfeat__card:hover { border-color: var(--purple-400); transform: translateY(-2px); }
+.pfeat__card .partner-card__logo { height: 56px; margin-top: 8px; }
+.pfeat__tagline { margin: 0; font-size: clamp(19px, 1.9vw, 26px); line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); font-weight: 400; }
+.pfeat__caps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pfeat__caps li { font-size: 13.5px; color: var(--ink-2); padding: 7px 13px; border-radius: 999px; border: 1px solid var(--hairline-2); }
+.pfeat__card .partner-card__cta { margin-top: auto; }
+.pfeat__work { display: flex; flex-direction: column; justify-content: center; }
+.pfeat__work .ind2__proof-item { padding: 18px 0; }
+.pfeat-tools { padding-top: 0; }
+@media (max-width: 900px) { .pfeat { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .pfeat__card { transition: none; } .pfeat__card:hover { transform: none; } }
