@@ -49,7 +49,7 @@ function StagePage({ raw }: { raw: Stage }) {
       <section className="page-hero sd-hero section" id="top">
         <div className="page-hero__art" aria-hidden="true">
           {d.video ? (
-            <LazyVideo src={import.meta.env.BASE_URL + d.video} poster={image} />
+            <LazyVideo src={import.meta.env.BASE_URL + d.video} poster={import.meta.env.BASE_URL + d.video.replace(/\.mp4$/, ".webp")} />
           ) : (
             image && <img src={image} alt="" data-parallax-img />
           )}

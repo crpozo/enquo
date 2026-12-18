@@ -48,8 +48,8 @@ export type StageDetail = {
   platformsCopy: string;
   /** Closing invitation into the next stage of the cycle. */
   next: { slug: string; question: string; copy: string; cta: string };
-  /** Background video for the hero ("services/design.mp4"); the stage image
-   *  stands in until one is set. */
+  /** Background video for the hero ("videos/services/design.mp4"). Its first
+   *  frame sits beside it as a .webp and is used as the poster. */
   video?: string;
 };
 
@@ -75,6 +75,7 @@ export const STAGES: Stage[] = [
     tag: "Design",
     slug: "design",
     detail: {
+      video: "videos/services/design.mp4",
       lead:
         "We translate business priorities into the strategy, processes, and architecture needed to move into execution. By bringing business and technology together early, we help teams make informed decisions and establish a clear direction for what comes next.",
       aboutTitle: "A clearer direction for better decisions.",
@@ -166,6 +167,7 @@ export const STAGES: Stage[] = [
     tag: "Build",
     slug: "build",
     detail: {
+      video: "videos/services/build.mp4",
       lead:
         "Our engineers, data scientists, and SREs work together to build and integrate the applications, data systems, automation, and AI businesses need. We consider how technology will work in production from the very beginning.",
       aboutTitle: "Technology built around real business needs.",
@@ -256,6 +258,7 @@ export const STAGES: Stage[] = [
     tag: "Run",
     slug: "run",
     detail: {
+      video: "videos/services/run.mp4",
       lead:
         "Enquo stays accountable after go-live, operating and improving the systems the business depends on. From managed services to reliability engineering and data governance, we help technology remain reliable, measurable, and supported over time.",
       aboutTitle: "Technology needs to keep delivering.",

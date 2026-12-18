@@ -5,3 +5,8 @@ dist
 .env.*
 *.log
 tsconfig.tsbuildinfo
+
+# Client source videos (revision 1): too large for git; the site uses the
+# compressed copies in public/.
+assets/revision-1/**/*.mov
+assets/revision-1/**/*.mp4
