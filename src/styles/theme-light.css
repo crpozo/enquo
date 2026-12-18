@@ -217,3 +217,13 @@
   color: var(--ink);
 }
 :root[data-theme="light"] .cd-ba__col--after .cd-label { color: #0F766E; }
+
+/* ---------- Demo in light mode (client revision 1) ---------- */
+/* Partner logos and monograms are drawn for a dark ground (white wordmarks,
+   pale accents), so the service tiles stay dark on the light page. */
+:root[data-theme="light"] .demo-block,
+:root[data-theme="light"] .demo-node:not(.demo-node--dash) { background: #14141C; }
+:root[data-theme="light"] .demo-block { border-color: #14141C; }
+:root[data-theme="light"] .demo-block:hover { border-color: var(--chip-accent); }
+:root[data-theme="light"] .demo-node__x { color: #C6C6D0; }
+:root[data-theme="light"] .demo__flow-engine span { color: #5B21B6; border-color: rgba(91,33,182,0.45); }
