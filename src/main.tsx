@@ -11,6 +11,7 @@ import { IndustriesPage } from "./pages/IndustriesPage";
 import { CaseStudiesPage } from "./pages/CaseStudiesPage";
 import { CaseStudyDetailPage } from "./pages/CaseStudyDetailPage";
 import { InsightsPage } from "./pages/InsightsPage";
+import { InsightArticlePage } from "./pages/InsightArticlePage";
 import { WhoWeArePage } from "./pages/WhoWeArePage";
 import { CareersPage } from "./pages/CareersPage";
 import { DemoPage } from "./pages/DemoPage";
@@ -44,6 +45,7 @@ const pageRoutes = (
     <Route path="case-studies" element={<CaseStudiesPage />} />
     <Route path="case-studies/:slug" element={<CaseStudyDetailPage />} />
     <Route path="insights" element={<InsightsPage />} />
+    <Route path="insights/:slug" element={<InsightArticlePage />} />
     <Route path="who-we-are" element={<WhoWeArePage />} />
     <Route path="careers" element={<CareersPage />} />
     <Route path="demo" element={<DemoPage />} />

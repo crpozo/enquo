@@ -1298,4 +1298,9 @@ export const ES: Record<string, string> = {
   "See the results in our case studies": "Mira los resultados en nuestros casos de éxito",
   "Tools": "Herramientas",
   "we work with.": "con las que trabajamos.",
+
+  /* ---- Insight article (client revision 1) ---- */
+  "All insights": "Todos los insights",
+  "The full text of this article is on its way.": "El texto completo de este artículo está en camino.",
+  "Keep reading": "Sigue leyendo",
 };

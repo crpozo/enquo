@@ -29,6 +29,7 @@ const pages = [
   "case-studies",
   ...slugs("cases.ts").map((s) => `case-studies/${s}`),
   "insights",
+  ...slugs("insights.ts").map((s) => `insights/${s}`),
   "who-we-are",
   "careers",
   "demo",

@@ -944,3 +944,20 @@
 .pfeat-tools { padding-top: 0; }
 @media (max-width: 900px) { .pfeat { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .pfeat__card { transition: none; } .pfeat__card:hover { transform: none; } }
+
+/* ============================================================
+   Insight article (client revision 1)
+   ============================================================ */
+.page-hero.art-hero { padding-top: 168px; padding-bottom: 80px; }
+.art-hero__meta { display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #C7B6FF; margin-bottom: 16px; }
+.art-hero__title { max-width: 20ch; }
+.art-body { padding-block: clamp(48px, 6vw, 88px); }
+.art-body__col { max-width: 720px; margin: 0 auto; padding: 0 var(--pad-x); }
+.art-body__col p { margin: 0 0 22px; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.7; color: var(--ink-2); }
+.art-body__col h2 { margin: 44px 0 16px; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 500; color: var(--ink); }
+.art-body__col blockquote { margin: 36px 0; padding-left: 22px; border-left: 3px solid var(--purple-400); font-size: clamp(21px, 2vw, 27px); line-height: 1.35; letter-spacing: -0.01em; color: var(--ink); }
+.art-body__video { margin: 0 0 36px; border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--bg-2); border: 1px solid var(--hairline); }
+.art-body__video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.art-body__col .art-body__pending { margin: 0; padding: 18px 20px; border: 1px dashed var(--hairline-2); border-radius: 12px; color: var(--muted); font-size: 15px; }
+.art-more { border-top: 1px solid var(--hairline); padding-block: clamp(48px, 5vw, 80px); }
+@media (max-width: 640px) { .page-hero.art-hero { padding-top: 128px; padding-bottom: 56px; } }
