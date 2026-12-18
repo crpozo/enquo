@@ -44,12 +44,11 @@ export function FinalCTA() {
           </p>
           <div className="cta__actions">
             <a className="btn btn--primary" href="mailto:contact@enquo.com">
-              {t("Book a strategy discussion")}
+              contact@enquo.com
               <svg className="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M5 12h14M13 5l7 7-7 7" />
               </svg>
             </a>
-            <a className="btn" href="mailto:contact@enquo.com">contact@enquo.com</a>
           </div>
         </div>
       </div>
