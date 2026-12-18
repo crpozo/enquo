@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
 import { STAGES } from "../../data/services";
@@ -38,11 +39,51 @@ const SOCIAL = [
   },
 ];
 
+/**
+ * Newsletter sign-up (client revision 1). Enquo has not chosen a mailing
+ * provider yet, so there is nowhere to post the address: until one is wired
+ * in here, submitting opens the visitor's mail client with the request
+ * addressed to contact@enquo.com. Nothing is stored or sent by the site.
+ */
+function Newsletter() {
+  const { t } = useLang();
+  const [email, setEmail] = useState("");
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const subject = encodeURIComponent("Newsletter subscription");
+    const body = encodeURIComponent(`Please subscribe this address to the Enquo newsletter: ${email}`);
+    window.location.href = `mailto:contact@enquo.com?subject=${subject}&body=${body}`;
+  };
+  return (
+    <div className="footer__news" id="newsletter">
+      <div className="footer__news-text">
+        <h3>{t("Stay connected with what's next.")}</h3>
+        <p>
+          {t("Get the latest on AI, enterprise technology, and digital innovation, along with useful insights, industry news, and special announcements from Enquo.")}
+        </p>
+      </div>
+      <form className="footer__news-form" onSubmit={submit}>
+        <input
+          type="email"
+          required
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder={t("Enter your email address")}
+          aria-label={t("Enter your email address")}
+        />
+        <button type="submit" className="btn btn--primary">{t("Subscribe")}</button>
+      </form>
+    </div>
+  );
+}
+
 export function Footer() {
   const { t, tr } = useLang();
   const stages = tr(STAGES);
   return (
     <footer className="footer">
+      <Newsletter />
       <div className="footer__grid">
         <div className="footer__brand">
           <h3>Enquo</h3>
@@ -64,13 +105,13 @@ export function Footer() {
           <h4>{t("Services")}</h4>
           {stages.map((stage) => (
             <div className="footer__stage" key={stage.tag}>
-              <Link className="footer__stage-name" to={`/services#${stage.tag.toLowerCase()}`}>
+              <Link className="footer__stage-name" to={`/services/${stage.slug}`}>
                 {t(stage.tag)}
               </Link>
               <ul>
                 {stage.cards.map((c) => (
                   <li key={c.title}>
-                    <Link to="/services">{c.title}</Link>
+                    <Link to={`/services/${stage.slug}#capabilities`}>{c.title}</Link>
                   </li>
                 ))}
               </ul>
@@ -98,7 +139,7 @@ export function Footer() {
                 </a>
               </li>
             ))}
-            <li>{t("Newsletter")}</li>
+            <li><a href="#newsletter">{t("Newsletter")}</a></li>
           </ul>
         </div>
       </div>

@@ -1285,4 +1285,11 @@ export const ES: Record<string, string> = {
     "Siguiente etapa",
   "Explore":
     "Explora",
+
+  /* ---- Footer newsletter (client revision 1) ---- */
+  "Stay connected with what's next.": "Mantente conectado con lo que viene.",
+  "Get the latest on AI, enterprise technology, and digital innovation, along with useful insights, industry news, and special announcements from Enquo.":
+    "Recibe lo último sobre IA, tecnología empresarial e innovación digital, junto con ideas útiles, noticias de la industria y anuncios especiales de Enquo.",
+  "Enter your email address": "Escribe tu correo electrónico",
+  "Subscribe": "Suscribirme",
 };

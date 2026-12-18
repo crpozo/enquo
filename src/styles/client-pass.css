@@ -792,3 +792,26 @@
   .how__tabs--journey .how__tab-label { overflow-wrap: anywhere; hyphens: auto; }
   :root[lang="es"] .how__tabs--journey .how__tab-label { font-size: 22px; }
 }
+
+/* ---------- Footer · newsletter sign-up (client revision 1) ---------- */
+.footer__news {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 24px 56px; align-items: center;
+  max-width: 1600px; margin: 0 auto 56px; padding-bottom: 56px;
+  border-bottom: 1px solid var(--hairline);
+}
+.footer__news h3 { margin: 0 0 12px; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 400; color: var(--ink); }
+.footer__news p { margin: 0; max-width: 560px; font-size: 15px; line-height: 1.6; font-weight: 300; color: var(--ink-2); }
+.footer__news-form { display: flex; gap: 12px; align-items: stretch; }
+.footer__news-form input {
+  flex: 1; min-width: 0; height: 52px; padding: 0 18px;
+  border: 1px solid var(--hairline-2); border-radius: 999px;
+  background: transparent; color: var(--ink);
+  font-family: var(--font-sans); font-size: 15px;
+}
+.footer__news-form input::placeholder { color: var(--muted); }
+.footer__news-form input:focus-visible { outline: 2px solid var(--purple-400); outline-offset: 2px; }
+.footer__news-form .btn { flex-shrink: 0; }
+.footer__social li a[href="#newsletter"] { gap: 0; }
+@media (max-width: 900px) { .footer__news { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .footer__news-form { flex-direction: column; } .footer__news-form .btn { justify-content: center; } }
+.footer__news { scroll-margin-top: 120px; }
