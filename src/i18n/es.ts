@@ -50,8 +50,8 @@ export const ES: Record<string, string> = {
   "We": "Nosotros",
   "design, build, and run": "diseñamos, construimos y operamos",
   "intelligent systems across your enterprise.": "sistemas inteligentes en toda tu empresa.",
-  "Enquo connects data, applications, automation, and AI into systems built for production and owned through operation.":
-    "Enquo conecta datos, aplicaciones, automatización e IA en sistemas construidos para producción y asumidos durante la operación.",
+  "Enquo connects data, applications, automation, and AI to build scalable, intelligent systems built to evolve with your business.":
+    "Enquo conecta datos, aplicaciones, automatización e IA para construir sistemas escalables e inteligentes, hechos para evolucionar con tu negocio.",
   "Explore our services": "Explora nuestros servicios",
   "See our work": "Mira nuestro trabajo",
   "Execution depends on": "La ejecución depende de",
@@ -65,6 +65,8 @@ export const ES: Record<string, string> = {
   "Entry point": "Punto de partida",
   "Phase outcome": "Resultado de la fase",
   "Built around": "Construidos alrededor de",
+  "How": "Cómo",
+  "we work": "trabajamos",
   "Start where you need us. We bring the right capabilities and stay accountable as the work evolves.":
     "Empieza donde nos necesites. Traemos las capacidades adecuadas y seguimos siendo responsables a medida que el trabajo evoluciona.",
   "Find where the value is and define the path forward.": "Encontrar dónde está el valor y definir el camino a seguir.",

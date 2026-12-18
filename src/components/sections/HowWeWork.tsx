@@ -289,7 +289,7 @@ export function HowWeWork() {
 
         <div className="how__head reveal" ref={headRef}>
           <h2 className="how__title">
-            {t("Built around")} <em>{t("what your business needs.")}</em>
+            {t("How")} <em>{t("we work")}</em>
           </h2>
           <p className="how__sub">
             {t("Start where you need us. We bring the right capabilities and stay accountable as the work evolves.")}

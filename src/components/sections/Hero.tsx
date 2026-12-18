@@ -99,7 +99,7 @@ export function Hero({ variant = "manifesto" }: Props) {
 
         <div className="hero__lead">
           <p className="hero__lead-text">
-            {t("Enquo connects data, applications, automation, and AI into systems built for production and owned through operation.")}
+            {t("Enquo connects data, applications, automation, and AI to build scalable, intelligent systems built to evolve with your business.")}
           </p>
           <div className="hero__ctas">
             <Link className="btn btn--primary" to="/services">
