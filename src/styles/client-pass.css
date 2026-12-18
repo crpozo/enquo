@@ -813,5 +813,5 @@
 .footer__news-form .btn { flex-shrink: 0; }
 .footer__social li a[href="#newsletter"] { gap: 0; }
 @media (max-width: 900px) { .footer__news { grid-template-columns: 1fr; } }
-@media (max-width: 520px) { .footer__news-form { flex-direction: column; } .footer__news-form .btn { justify-content: center; } }
+@media (max-width: 520px) { .footer__news-form { flex-direction: column; } .footer__news-form input { flex: none; } .footer__news-form .btn { justify-content: center; } }
 .footer__news { scroll-margin-top: 120px; }
