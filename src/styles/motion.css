@@ -216,3 +216,54 @@
   [data-parallax-img] { scale: none; }
   .inds-stack .ind-panel { transform: none; filter: none; }
 }
+
+/* ---------- Case studies (home) · the industries card, one case each ----------
+   Same card as the old home industries deck (image, name, short list) in a
+   plain three-up row: no sticky stacking, the cards are short enough to read
+   side by side. */
+.home-cases__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 28px);
+  margin-top: 8px;
+}
+.home-cases__grid .home-case {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 1px solid var(--hairline);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 520ms ease, transform 520ms cubic-bezier(0.2, 0.6, 0.2, 1), border-color 200ms ease;
+}
+.home-cases__grid.in .home-case { opacity: 1; transform: none; }
+.home-case:hover { border-color: rgba(192, 132, 252, 0.45); }
+.home-case .ind-panel__media { aspect-ratio: 16 / 10; border-radius: 0; }
+.home-case .ind-panel__media::after { background: linear-gradient(180deg, rgba(10, 10, 15, 0) 60%, rgba(10, 10, 15, 0.35) 100%); }
+.home-case .ind-panel__media::before { display: none; }
+.home-case .ind-panel__body { display: flex; flex-direction: column; flex: 1; padding: 20px 24px 18px; }
+.home-case__industry {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--purple-400);
+  margin-bottom: 10px;
+}
+.home-case .ind-panel__name {
+  position: static;
+  margin: 0 0 8px;
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1.15;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-shadow: none;
+}
+.home-case__headline { margin: 0 0 14px; font-size: 15px; line-height: 1.5; color: var(--ink-2); font-weight: 300; }
+.home-case .ind-panel__list { margin-top: auto; }
+.home-case .ind-panel__list li { padding: 8px 0; text-transform: none; }
+.home-case .ind-panel__list li:last-child { border-bottom: 0; }
+.home-cases__more { display: flex; justify-content: center; margin-top: clamp(28px, 3vw, 44px); }
+@media (max-width: 1000px) { .home-cases__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .home-cases__grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .home-cases__grid .home-case { opacity: 1; transform: none; transition: none; } }

@@ -1,9 +1,8 @@
 import { FinalCTA } from "../components/sections/FinalCTA";
 import { Hero } from "../components/sections/Hero";
-import { HomeIndustries } from "../components/sections/HomeIndustries";
+import { HomeCases } from "../components/sections/HomeCases";
 import { HowWeWork } from "../components/sections/HowWeWork";
 import { PlatformsStrip } from "../components/sections/PlatformsStrip";
-import { Proof } from "../components/sections/Proof";
 import { WhatWeFix } from "../components/sections/WhatWeFix";
 import { useLang } from "../i18n/lang";
 import { useParallax } from "../hooks/useParallax";
@@ -11,7 +10,7 @@ import { useParallax } from "../hooks/useParallax";
 /**
  * Home — one scroll:
  *   Hero → The Problem → Our Services (Discover / Design / Build / Run
- *   journey) → Proven impact → Industries (compact) →
+ *   journey) → Case studies (preview) →
  *   Built alongside the best in technology (logos) → CTA.
  *
  * The whole page runs subtle scroll parallax: each section carries a
@@ -26,8 +25,7 @@ export function HomePage() {
       <Hero variant="manifesto" />
       <WhatWeFix />
       <HowWeWork />
-      <Proof />
-      <HomeIndustries />
+      <HomeCases />
       <section className="home-tech" id="technology">
         <PlatformsStrip
           label={
