@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 
 import { CASES } from "../data/cases";
@@ -149,18 +149,41 @@ function SectorProof() {
   );
 }
 
-function IndustryBlock({ ind, index }: { ind: Industry; index: number }) {
-  const leftRef = useReveal<HTMLDivElement>();
-  const rightRef = useReveal<HTMLDivElement>();
+/**
+ * All six industries in one view (client revision 1: "too much scrolling"):
+ * the names stay listed on the left and the one pointed at — hover, keyboard
+ * focus or tap — opens on the right with its media, copy and focus areas.
+ */
+function IndustryExplorer({ industries }: { industries: Industry[] }) {
+  const ref = useReveal<HTMLDivElement>();
   const { t } = useLang();
+  const [active, setActive] = useState(0);
+  const ind = industries[active];
+  const total = String(industries.length).padStart(2, "0");
   return (
-    <article className="ind2" id={"ind-" + ind.key}>
-      <div className="ind2__lead reveal" ref={leftRef}>
-        <span className="ind2__counter">{String(index + 1).padStart(2, "0")} / {String(INDUSTRIES.length).padStart(2, "0")}</span>
-        <h2 className="ind2__name">{ind.tag}</h2>
-        <p className="ind2__sub">{ind.sub}</p>
+    <div className="indx reveal" ref={ref}>
+      <div className="indx__list" role="tablist" aria-label={t("Industries")} aria-orientation="vertical">
+        {industries.map((i, idx) => (
+          <button
+            key={i.key}
+            type="button"
+            role="tab"
+            id={"ind-tab-" + i.key}
+            aria-selected={active === idx}
+            aria-controls="ind-panel"
+            className={"indx__tab" + (active === idx ? " is-active" : "")}
+            onMouseEnter={() => setActive(idx)}
+            onFocus={() => setActive(idx)}
+            onClick={() => setActive(idx)}
+          >
+            <span className="indx__tab-num">{String(idx + 1).padStart(2, "0")}</span>
+            <span className="indx__tab-name">{i.tag}</span>
+            <span className="indx__tab-arrow" aria-hidden="true">→</span>
+          </button>
+        ))}
       </div>
-      <div className="ind2__body reveal" ref={rightRef}>
+
+      <article className="indx__panel ind2-panel" id="ind-panel" role="tabpanel" aria-labelledby={"ind-tab-" + ind.key} key={ind.key}>
         <figure className="ind2__media" aria-hidden="true">
           {ind.video ? (
             <LazyVideo
@@ -171,6 +194,9 @@ function IndustryBlock({ ind, index }: { ind: Industry; index: number }) {
             ind.image && <img src={import.meta.env.BASE_URL + ind.image} alt="" loading="lazy" />
           )}
         </figure>
+        <span className="ind2__counter">{String(active + 1).padStart(2, "0")} / {total}</span>
+        <h2 className="ind2__name">{ind.tag}</h2>
+        <p className="ind2__sub">{ind.sub}</p>
         <span className="ind2__help-label">{t("Where we can help")}</span>
         <ul className="ind2__help">
           {ind.help.map((h) => (
@@ -181,8 +207,8 @@ function IndustryBlock({ ind, index }: { ind: Industry; index: number }) {
           ))}
         </ul>
         {ind.key === "sports-media" && <SectorProof />}
-      </div>
-    </article>
+      </article>
+    </div>
   );
 }
 
@@ -222,134 +248,19 @@ function Closing() {
 }
 
 /* ============================================================
-   Jump-to filters — text only; a gradient underline slides to the
-   active industry, which also follows the scroll.
-   ============================================================ */
-function JumpTabs({ industries, onJump }: { industries: Industry[]; onJump: (key: string) => void }) {
-  const [active, setActive] = useState<string>(industries[0].key);
-  const { t } = useLang();
-  const barRef = useRef<HTMLDivElement | null>(null);
-  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const indicatorRef = useRef<HTMLDivElement | null>(null);
-
-  // Measure the active tab and slide the single indicator under it.
-  useEffect(() => {
-    const place = () => {
-      const tab = tabRefs.current[active];
-      const indicator = indicatorRef.current;
-      if (!tab || !indicator) return;
-      indicator.style.width = `${tab.offsetWidth}px`;
-      indicator.style.transform = `translateX(${tab.offsetLeft}px)`;
-      // On narrow screens the bar scrolls sideways: keep the active tab in view.
-      const bar = barRef.current;
-      if (bar && bar.scrollWidth > bar.clientWidth) {
-        bar.scrollTo({ left: tab.offsetLeft - 16, behavior: "smooth" });
-      }
-    };
-    place();
-    // Re-measure whenever a tab's box changes (font load, resize), so the
-    // indicator never ends up half under one tab and half under another.
-    const ro = new ResizeObserver(place);
-    Object.values(tabRefs.current).forEach((el) => el && ro.observe(el));
-    window.addEventListener("resize", place);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", place);
-    };
-  }, [active]);
-
-  // Stick right under the nav, whatever its current height.
-  useEffect(() => {
-    const fit = () => {
-      const nav = document.querySelector<HTMLElement>(".nav");
-      if (nav && barRef.current) barRef.current.style.setProperty("--tabs-top", `${nav.offsetHeight}px`);
-    };
-    fit();
-    window.addEventListener("resize", fit);
-    return () => window.removeEventListener("resize", fit);
-  }, []);
-
-  // Follow the scroll: the industry crossing the upper third is active.
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id.replace(/^ind-/, ""));
-        });
-      },
-      { rootMargin: "-30% 0px -65% 0px" },
-    );
-    industries.forEach((i) => {
-      const el = document.getElementById("ind-" + i.key);
-      if (el) io.observe(el);
-    });
-    return () => io.disconnect();
-  }, [industries]);
-
-  return (
-    <div className="page-ind__tabs" role="tablist" ref={barRef}>
-      {industries.map((i) => (
-        <button
-          key={i.key}
-          ref={(el) => { tabRefs.current[i.key] = el; }}
-          role="tab"
-          aria-selected={active === i.key}
-          onClick={() => {
-            setActive(i.key);
-            onJump(i.key);
-          }}
-          className={"page-ind__tab" + (active === i.key ? " active" : "")}
-          data-label={t(i.tag)}
-        >
-          {t(i.tag)}
-        </button>
-      ))}
-      <div className="active-indicator" ref={indicatorRef} aria-hidden="true" />
-    </div>
-  );
-}
-
-/* ============================================================
    Page
    ============================================================ */
 export function IndustriesPage() {
   const { tr } = useLang();
   const industries = tr(INDUSTRIES);
-  const listRef = useRef<HTMLDivElement | null>(null);
-  const fadeTimer = useRef(0);
-
-  // Picking a filter: the list fades out, the page jumps to the industry
-  // while hidden, then the content fades back in (0.3s).
-  const jumpTo = (key: string) => {
-    const list = listRef.current;
-    const target = document.getElementById("ind-" + key);
-    if (!target) return;
-    if (!list || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-      target.scrollIntoView({ block: "start" });
-      return;
-    }
-    window.clearTimeout(fadeTimer.current);
-    list.dataset.switching = "";
-    fadeTimer.current = window.setTimeout(() => {
-      target.scrollIntoView({ block: "start" });
-      delete list.dataset.switching;
-    }, 150);
-  };
-  useEffect(() => () => window.clearTimeout(fadeTimer.current), []);
 
   return (
     <>
       <Hero />
 
-      <section className="section" id="industries-list">
+      <section className="section indx-section" id="industries-list">
         <div className="wrap-lg">
-          <JumpTabs industries={industries} onJump={jumpTo} />
-
-          <div className="ind2-list" ref={listRef}>
-            {industries.map((ind, idx) => (
-              <IndustryBlock key={ind.key} ind={ind} index={idx} />
-            ))}
-          </div>
+          <IndustryExplorer industries={industries} />
         </div>
       </section>
 
