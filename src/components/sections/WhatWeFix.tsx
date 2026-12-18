@@ -1,39 +1,16 @@
+import { Link } from "react-router-dom";
+
 import { useReveal } from "../../hooks/useReveal";
 import { useLang } from "../../i18n/lang";
-import { StatCounter } from "./StatCounter";
 
 /**
- * The Problem — deck p.4: enterprise execution breaks in three critical
- * places, and the cost compounds the longer fragmentation persists.
+ * The Problem — execution depends on connected systems. The three failure
+ * modes and their cost figures were dropped in the client's revision 1; the
+ * section now leads straight to the case studies.
  */
-const PROBLEMS = [
-  {
-    t: "System fragmentation",
-    d: "Systems operate in silos with no connected backbone. Data never reaches decisions, and there is no shared source of truth.",
-  },
-  {
-    t: "Context breakdown",
-    d: "Data, workflows and context don't travel together. Workflows get stitched by hand, and AI lacks the connected context to help.",
-  },
-  {
-    t: "Operational drift",
-    d: "Fragmentation compounds over time. Delays stack up, accountability disappears, and the whole enterprise slows down.",
-  },
-];
-
-/** The compound cost of disconnected execution (deck p.4). */
-const COSTS = [
-  { stat: "47%", d: "of analytics initiatives stall in integration" },
-  { stat: "3.5×", d: "longer to act when context is lost" },
-  { stat: "62%", d: "of platforms decay within 18 months" },
-];
-
 export function WhatWeFix() {
   const ledeRef = useReveal<HTMLDivElement>();
-  const gridRef = useReveal<HTMLDivElement>();
-  const { t, tr } = useLang();
-  const problems = tr(PROBLEMS);
-  const costs = tr(COSTS);
+  const { t } = useLang();
 
   return (
     <section className="fix section" id="fix">
@@ -64,32 +41,14 @@ export function WhatWeFix() {
           </figure>
         </div>
 
-        <div className="fix-grid" ref={gridRef}>
-          {problems.map((p) => (
-            <article className="fix-item" key={p.t}>
-              <h3 className="fix-item__name">{p.t}</h3>
-              <p className="fix-item__desc">{p.d}</p>
-            </article>
-          ))}
-        </div>
-
-        <dl className="fix__costs" aria-label={t("The compound cost of disconnected execution")}>
-          {costs.map((c) => (
-            <div key={c.stat}>
-              <dt><StatCounter value={c.stat} /></dt>
-              <dd>{c.d}</dd>
-            </div>
-          ))}
-        </dl>
-
         <p className="fix__close">
           {t("We connect the systems behind the work, so data and context can move across the enterprise.")}{" "}
-          <a className="fix__link" href="#how">
+          <Link className="fix__link" to="/case-studies">
             {t("See how we work")}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path d="M5 12h14M13 5l7 7-7 7" />
             </svg>
-          </a>
+          </Link>
         </p>
       </div>
     </section>
