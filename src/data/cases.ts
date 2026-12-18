@@ -1,5 +1,5 @@
 /* Case studies — single source of truth for /case-studies and /case-studies/:slug.
-   Three NCAA engagements (Sports & Media), per the 10/09 board. Oil & Gas and
+   Three collegiate-athletics engagements (Sports & Media), per the 10/09 board. Oil & Gas and
    Financial Services cases are coming and slot into the same shape. */
 
 export type Step = string;
@@ -53,17 +53,17 @@ export const imageCut = (image: string): string | undefined => IMAGE_CUT[image];
 
 export const CASES: CaseStudy[] = [
   {
-    slug: "ncaa-executive-intelligence",
+    slug: "executive-intelligence",
     num: "01",
     industry: "Sports & Media",
-    client: "NCAA",
+    client: "U.S. collegiate athletics governing body",
     category: "Executive Intelligence",
     metric: "7 days → under 1 hour",
     metricShort: "7 days → under 1 hour",
     headline: "Executive reporting rebuilt around one trusted view.",
     cardHeadline: "Executive reporting built around one trusted view.",
     intro:
-      "NCAA needed a faster, more reliable way to turn fragmented data and inconsistent KPIs into executive reporting. Enquo built a governed intelligence platform that gave leadership real-time visibility from a trusted data foundation.",
+      "The premier governing body for U.S. collegiate athletics needed a faster, more reliable way to turn fragmented data and inconsistent KPIs into executive reporting. Enquo built a governed intelligence platform that gave leadership real-time visibility from a trusted data foundation.",
     capabilities: ["Data Engineering", "KPI Governance", "Executive Reporting", "Analytics"],
     tags: ["Data Engineering", "Analytics", "KPI Governance"],
     image: "img/cases/athletes.jpg",
@@ -98,21 +98,21 @@ export const CASES: CaseStudy[] = [
       title: "Trusted information became available when decisions were being made.",
       text: "Leadership gained a consistent view of performance without waiting days for data reconciliation and reporting preparation.",
     },
-    closingImage: "img/cases/ncaa-executive-intelligence-closing.webp",
+    closingImage: "img/cases/executive-intelligence-closing.webp",
     closingAlt: "Business professionals in suits at the starting line of a stadium running track.",
   },
   {
-    slug: "ncaa-executive-reporting",
+    slug: "executive-reporting",
     num: "02",
     industry: "Sports & Media",
-    client: "NCAA",
+    client: "U.S. collegiate athletics governing body",
     category: "Executive Reporting",
     metric: "65% less reporting preparation time",
     metricShort: "65% less reporting prep time",
     headline: "One trusted executive view across the organization.",
     cardHeadline: "One trusted view of executive KPIs.",
     intro:
-      "NCAA needed to standardize executive KPIs across inconsistent data sources and reduce the manual work required to prepare reporting. Enquo created a unified reporting foundation built around consistent metrics and a single source of truth.",
+      "The premier governing body for U.S. collegiate athletics needed to standardize executive KPIs across inconsistent data sources and reduce the manual work required to prepare reporting. Enquo created a unified reporting foundation built around consistent metrics and a single source of truth.",
     capabilities: ["KPI Governance", "Data Engineering", "Executive Reporting", "Analytics"],
     tags: ["Data Engineering", "Analytics", "KPI Governance"],
     image: "img/cases/basket.jpg",
@@ -147,21 +147,21 @@ export const CASES: CaseStudy[] = [
       title: "Less time preparing reports. Faster access to the information behind decisions.",
       text: "A standardized KPI foundation reduced reporting preparation and gave leadership a consistent view of performance.",
     },
-    closingImage: "img/cases/ncaa-executive-reporting-closing.webp",
+    closingImage: "img/cases/executive-reporting-closing.webp",
     closingAlt: "A professional with a laptop overseeing operations in a data control room.",
   },
   {
-    slug: "ncaa-host-bidding",
+    slug: "host-bidding",
     num: "03",
     industry: "Sports & Media",
-    client: "NCAA",
+    client: "U.S. collegiate athletics governing body",
     category: "Process Automation",
     metric: "70% less manual processing",
     metricShort: "70% less manual processing",
     headline: "Championship host bidding, digitized end to end.",
     cardHeadline: "Championship host bidding, digitized end to end.",
     intro:
-      "NCAA needed to modernize a bid lifecycle that depended on legacy systems, spreadsheets, email chains, and fragmented workflows. Enquo built a unified digital portal that brought the process, data, and approvals into one governed environment.",
+      "The premier governing body for U.S. collegiate athletics needed to modernize a bid lifecycle that depended on legacy systems, spreadsheets, email chains, and fragmented workflows. Enquo built a unified digital portal that brought the process, data, and approvals into one governed environment.",
     capabilities: ["Process Automation", "Application Development", "Data Integration", "Enterprise Integration"],
     tags: ["Process Automation", "Data Integration", "Application Development"],
     image: "img/cases/stadium.jpg",
@@ -196,11 +196,16 @@ export const CASES: CaseStudy[] = [
       title: "A fragmented process became a connected, transparent digital workflow.",
       text: "Teams gained one environment for managing bids end to end, with less manual processing and greater visibility across the lifecycle.",
     },
-    closingImage: "img/cases/ncaa-host-bidding-closing.webp",
+    closingImage: "img/cases/host-bidding-closing.webp",
     closingAlt: "Fans cheering for their team in the stands of a packed stadium.",
   },
 ];
 
+/**
+ * Slugs published before revision 1 carried a client prefix
+ * ("<client>-executive-intelligence"). Links shared back then still resolve:
+ * a slug that ends in a current one maps to that case.
+ */
 export function getCaseBySlug(slug: string): CaseStudy | undefined {
-  return CASES.find((c) => c.slug === slug);
+  return CASES.find((c) => c.slug === slug) ?? CASES.find((c) => slug.endsWith("-" + c.slug));
 }

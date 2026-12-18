@@ -507,7 +507,8 @@ export const ES: Record<string, string> = {
   "We integrate operational and enterprise data so asset decisions stop resting on numbers nobody trusts, and regulatory reporting stops being a manual cycle.":
     "Integramos los datos operativos y corporativos para que las decisiones sobre activos dejen de apoyarse en números que nadie cree, y el reporte regulatorio deje de ser un ciclo manual.",
 
-  /* ---------- Case studies (10/09 · NCAA) ---------- */
+  /* ---------- Case studies (10/09) ---------- */
+  "U.S. collegiate athletics governing body": "Organismo rector del deporte universitario de EE. UU.",
   "Results you can": "Resultados que puedes",
   "put a number on.": "medir con un número.",
   "From faster reporting to more reliable operations, see the measurable impact behind our work.":
@@ -536,8 +537,8 @@ export const ES: Record<string, string> = {
   "7 days → under 1 hour": "7 días → menos de 1 hora",
   "Executive reporting rebuilt around one trusted view.": "Reportes ejecutivos reconstruidos alrededor de una sola vista confiable.",
   "Executive reporting built around one trusted view.": "Reportes ejecutivos construidos alrededor de una sola vista confiable.",
-  "NCAA needed a faster, more reliable way to turn fragmented data and inconsistent KPIs into executive reporting. Enquo built a governed intelligence platform that gave leadership real-time visibility from a trusted data foundation.":
-    "NCAA necesitaba una forma más rápida y confiable de convertir datos fragmentados y KPIs inconsistentes en reportes ejecutivos. Enquo construyó una plataforma de inteligencia gobernada que dio a la dirección visibilidad en tiempo real desde una base de datos confiable.",
+  "The premier governing body for U.S. collegiate athletics needed a faster, more reliable way to turn fragmented data and inconsistent KPIs into executive reporting. Enquo built a governed intelligence platform that gave leadership real-time visibility from a trusted data foundation.":
+    "El principal organismo rector del deporte universitario de EE. UU. necesitaba una forma más rápida y confiable de convertir datos fragmentados y KPIs inconsistentes en reportes ejecutivos. Enquo construyó una plataforma de inteligencia gobernada que dio a la dirección visibilidad en tiempo real desde una base de datos confiable.",
   "Reporting took a week. The data behind it was fragmented.": "Reportar tomaba una semana. Los datos detrás estaban fragmentados.",
   "Fragmented data": "Datos fragmentados",
   "Critical information was spread across disconnected sources.": "La información crítica estaba repartida en fuentes desconectadas.",
@@ -583,8 +584,8 @@ export const ES: Record<string, string> = {
   "65% less reporting prep time": "65 % menos tiempo de preparación",
   "One trusted executive view across the organization.": "Una sola vista ejecutiva confiable en toda la organización.",
   "One trusted view of executive KPIs.": "Una sola vista confiable de los KPIs ejecutivos.",
-  "NCAA needed to standardize executive KPIs across inconsistent data sources and reduce the manual work required to prepare reporting. Enquo created a unified reporting foundation built around consistent metrics and a single source of truth.":
-    "NCAA necesitaba estandarizar los KPIs ejecutivos entre fuentes de datos inconsistentes y reducir el trabajo manual de preparar reportes. Enquo creó una base de reportes unificada, construida sobre métricas consistentes y una sola fuente de verdad.",
+  "The premier governing body for U.S. collegiate athletics needed to standardize executive KPIs across inconsistent data sources and reduce the manual work required to prepare reporting. Enquo created a unified reporting foundation built around consistent metrics and a single source of truth.":
+    "El principal organismo rector del deporte universitario de EE. UU. necesitaba estandarizar los KPIs ejecutivos entre fuentes de datos inconsistentes y reducir el trabajo manual de preparar reportes. Enquo creó una base de reportes unificada, construida sobre métricas consistentes y una sola fuente de verdad.",
   "Executive reporting depended on manual reconciliation.": "Los reportes ejecutivos dependían de la conciliación manual.",
   "Inconsistent data": "Datos inconsistentes",
   "Reporting relied on information that was not aligned across sources.": "Los reportes se apoyaban en información que no estaba alineada entre fuentes.",
@@ -614,8 +615,8 @@ export const ES: Record<string, string> = {
   /* case 03 */
   "70% less manual processing": "70 % menos procesamiento manual",
   "Championship host bidding, digitized end to end.": "Licitación de sedes de campeonatos, digitalizada de principio a fin.",
-  "NCAA needed to modernize a bid lifecycle that depended on legacy systems, spreadsheets, email chains, and fragmented workflows. Enquo built a unified digital portal that brought the process, data, and approvals into one governed environment.":
-    "NCAA necesitaba modernizar un ciclo de licitación que dependía de sistemas heredados, hojas de cálculo, cadenas de correos y flujos fragmentados. Enquo construyó un portal digital unificado que reunió el proceso, los datos y las aprobaciones en un solo entorno gobernado.",
+  "The premier governing body for U.S. collegiate athletics needed to modernize a bid lifecycle that depended on legacy systems, spreadsheets, email chains, and fragmented workflows. Enquo built a unified digital portal that brought the process, data, and approvals into one governed environment.":
+    "El principal organismo rector del deporte universitario de EE. UU. necesitaba modernizar un ciclo de licitación que dependía de sistemas heredados, hojas de cálculo, cadenas de correos y flujos fragmentados. Enquo construyó un portal digital unificado que reunió el proceso, los datos y las aprobaciones en un solo entorno gobernado.",
   "A critical process was spread across systems, spreadsheets, and email.": "Un proceso crítico estaba repartido entre sistemas, hojas de cálculo y correos.",
   "Legacy systems": "Sistemas heredados",
   "Existing technology made the bidding lifecycle difficult to manage as one connected process.": "La tecnología existente dificultaba gestionar el ciclo de licitación como un proceso conectado.",

@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 
 import { CASES, getCaseBySlug, imageCut, type CaseStudy } from "../data/cases";
 import { useReveal } from "../hooks/useReveal";
@@ -292,6 +292,8 @@ export function CaseStudyDetailPage() {
   const { tr } = useLang();
   const raw = getCaseBySlug(slug);
   if (!raw) return <NotFound />;
+  // An older slug: move to the current address so the old one drops out of use.
+  if (raw.slug !== slug) return <Navigate to={`../${raw.slug}`} relative="path" replace />;
   const c = tr(raw);
   const idx = CASES.findIndex((x) => x.slug === raw.slug);
   const next = idx < CASES.length - 1 ? tr(CASES[idx + 1]) : undefined;
