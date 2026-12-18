@@ -163,8 +163,44 @@ function ServiceMark({ svc }: { svc: Svc }) {
 type Step = "intro" | "stack" | "goals" | "dash";
 const STEP_INDEX: Record<Step, number> = { intro: 0, stack: 1, goals: 2, dash: 3 };
 
-export function DemoPage() {
+/**
+ * Step 0. Its own component so the reveal hook runs every time the intro
+ * mounts: coming back to it ("Back", "Start over") used to leave the copy
+ * hidden, because the hook had only run for the page's first render.
+ */
+function DemoIntro({ onStart }: { onStart: () => void }) {
   const heroRef = useReveal<HTMLDivElement>();
+  const { t } = useLang();
+  return (
+    <section className="demo-step demo-step--intro section" id="top">
+      <PageHeroArt src="img/heroes/demo.webp" />
+      <div className="wrap-lg">
+        <div className="page-hero__inner reveal" ref={heroRef}>
+          <span className="demo-hero__eyebrow">{t("Interactive demo · live preview")}</span>
+          <h1 className="page-hero__title">
+            {t("Your stack,")} <em>{t("connected.")}</em>
+          </h1>
+          <p className="page-hero__lead">
+            {t("Drag the tools you already run into the workflow, tell us what you want to achieve, and watch a working dashboard take shape — the same way an Enquo engagement does, in miniature.")}
+          </p>
+          <div className="demo-hero__steps">
+            <span><b>01</b> {t("Add your tools")}</span>
+            <span><b>02</b> {t("Set your objectives")}</span>
+            <span><b>03</b> {t("Generate the dashboard")}</span>
+          </div>
+          <div className="demo-step__nav">
+            <button type="button" className="btn btn--primary" onClick={onStart}>
+              {t("Start building")}
+              <svg className="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function DemoPage() {
   const { t } = useLang();
   const [step, setStep] = useState<Step>("intro");
   const go = (s: Step) => {
@@ -211,31 +247,7 @@ export function DemoPage() {
 
       {/* ---- STEP 0 · Intro (full viewport) ---- */}
       {step === "intro" && (
-        <section className="demo-step demo-step--intro section" id="top">
-          <PageHeroArt src="img/heroes/demo.webp" />
-          <div className="wrap-lg">
-            <div className="page-hero__inner reveal" ref={heroRef}>
-              <span className="demo-hero__eyebrow">{t("Interactive demo · live preview")}</span>
-              <h1 className="page-hero__title">
-                {t("Your stack,")} <em>{t("connected.")}</em>
-              </h1>
-              <p className="page-hero__lead">
-                {t("Drag the tools you already run into the workflow, tell us what you want to achieve, and watch a working dashboard take shape — the same way an Enquo engagement does, in miniature.")}
-              </p>
-              <div className="demo-hero__steps">
-                <span><b>01</b> {t("Add your tools")}</span>
-                <span><b>02</b> {t("Set your objectives")}</span>
-                <span><b>03</b> {t("Generate the dashboard")}</span>
-              </div>
-              <div className="demo-step__nav">
-                <button type="button" className="btn btn--primary" onClick={() => go("stack")}>
-                  {t("Start building")}
-                  <svg className="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
+        <DemoIntro onStart={() => go("stack")} />
       )}
 
       {/* ---- STEP 1 · Services (full viewport) ---- */}
@@ -374,13 +386,17 @@ export function DemoPage() {
               <p className="demo-dash__sub">
                 {selected.map((s) => s.name).join(" · ")} — {t("unified into a single operational view")}{note ? ` · "${note}"` : ""}.
               </p>
+              <p className="demo-dash__note">
+                <strong>{t("Sample data")}</strong>
+                {t("This preview is not connected to your systems: every figure is an illustrative example generated from the tools and objectives you picked. In a real engagement this is your live operational backbone, reading from your own sources — designed, built, and run by the same team.")}
+              </p>
             </div>
 
             <div className="demo-dash__bar">
               <div><span>{t("Connected sources")}</span><strong>{selected.length}</strong></div>
               <div><span>{t("Objectives")}</span><strong>{goals.length}</strong></div>
               <div><span>{t("Live widgets")}</span><strong>{widgets.length}</strong></div>
-              <div><span>{t("Status")}</span><strong className="demo-dash__live">● {t("Live")}</strong></div>
+              <div><span>{t("Status")}</span><strong className="demo-dash__live">● {t("Sample")}</strong></div>
             </div>
 
             <div className="demo-dash__grid">
@@ -409,9 +425,6 @@ export function DemoPage() {
               <button type="button" className="btn" onClick={() => go("goals")}>{t("Back")}</button>
               <button type="button" className="btn" onClick={() => { reset(); go("intro"); }}>{t("Start over")}</button>
             </div>
-            <p className="demo-dash__note">
-              {t("Placeholder data. In a real engagement this is your live operational backbone — designed, built, and run by the same team.")}
-            </p>
           </div>
         </section>
       )}

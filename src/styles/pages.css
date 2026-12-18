@@ -2504,7 +2504,7 @@
 .demo-dash__bar > div { background: var(--bg-2); padding: 18px 22px; }
 .demo-dash__bar span { display: block; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
 .demo-dash__bar strong { font-size: 24px; font-weight: 600; color: var(--ink); font-feature-settings: "tnum" 1; }
-.demo-dash__live { color: #34d399 !important; font-size: 15px !important; }
+.demo-dash__live { color: var(--ink-2) !important; font-size: 15px !important; }
 
 .demo-dash__grid {
   display: grid;
@@ -2531,7 +2531,17 @@
 .demo-widget__feed { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
 .demo-widget__feed li { font-size: 13.5px; color: var(--ink-2); padding-left: 16px; position: relative; }
 .demo-widget__feed li::before { content: ""; position: absolute; left: 0; top: 7px; width: 7px; height: 2px; background: var(--w-accent); }
-.demo-dash__note { margin: 40px 0 0; font-size: 13.5px; color: var(--muted); }
+/* Sample-data notice: sits under the dashboard title so nobody reads the
+   figures as their own numbers. */
+.demo-dash__note {
+  margin: 18px 0 0; max-width: 760px;
+  padding: 12px 16px; border: 1px solid var(--hairline-2); border-radius: 10px;
+  font-size: 14px; line-height: 1.55; color: var(--ink-2);
+}
+.demo-dash__note strong {
+  display: block; margin-bottom: 4px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--purple-400);
+}
 
 @media (max-width: 1000px) {
   .demo__builder { grid-template-columns: 1fr; }

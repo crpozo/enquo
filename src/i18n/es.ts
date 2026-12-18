@@ -1166,8 +1166,10 @@ export const ES: Record<string, string> = {
   "Status": "Estado",
   "Live": "En vivo",
   "Start over": "Empezar de nuevo",
-  "Placeholder data. In a real engagement this is your live operational backbone — designed, built, and run by the same team.":
-    "Datos de muestra. En un proyecto real esta es tu columna vertebral operativa en vivo: diseñada, construida y operada por el mismo equipo.",
+  "Sample data": "Datos de muestra",
+  "Sample": "Muestra",
+  "This preview is not connected to your systems: every figure is an illustrative example generated from the tools and objectives you picked. In a real engagement this is your live operational backbone, reading from your own sources — designed, built, and run by the same team.":
+    "Esta vista previa no está conectada a tus sistemas: cada cifra es un ejemplo ilustrativo generado a partir de las herramientas y los objetivos que elegiste. En un proyecto real esta es tu columna vertebral operativa en vivo, leyendo de tus propias fuentes: diseñada, construida y operada por el mismo equipo.",
   "Cloud spend & uptime": "Gasto en nube y disponibilidad",
   "monthly · uptime": "mensual · disponibilidad",
   "Pipeline health": "Salud del pipeline",
