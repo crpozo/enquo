@@ -1,6 +1,6 @@
 /* Case studies — single source of truth for /case-studies and /case-studies/:slug.
-   Three collegiate-athletics engagements (Sports & Media), per the 10/09 board. Oil & Gas and
-   Financial Services cases are coming and slot into the same shape. */
+   Three collegiate-athletics engagements (Sports & Media) and three Oil & Gas
+   engagements (client revision 1). New cases slot into the same shape. */
 
 export type Step = string;
 export type Bullet = { label: string; text: string };
@@ -198,6 +198,150 @@ export const CASES: CaseStudy[] = [
     },
     closingImage: "img/cases/host-bidding-closing.webp",
     closingAlt: "Fans cheering for their team in the stands of a packed stadium.",
+  },
+  {
+    slug: "production-monitoring",
+    num: "04",
+    industry: "Energy, Oil & Gas",
+    client: "Latin American integrated energy company",
+    category: "Operational Intelligence",
+    metric: "Live production monitoring",
+    metricShort: "Live production monitoring",
+    headline: "Production monitoring rebuilt without touching the OT network.",
+    cardHeadline: "Production monitoring rebuilt without touching the OT network.",
+    intro: "One of Latin America's largest integrated energy companies was already measuring its production continuously, well by well, but none of that information could leave the plant. Security policy kept it there, which meant engineers rebuilt the same report by hand every morning while the current numbers sat behind a boundary nobody was willing to open. Enquo built a production platform that reads from the historian in one direction only, so operations finally got a live view the security team could sign off on.",
+    capabilities: ["Data Engineering", "OT/IT Integration & Architecture", "BI & Reporting", "Managed Services"],
+    tags: ["Data Engineering", "OT/IT Integration & Architecture", "BI & Reporting"],
+    image: "img/cases/production-monitoring.webp",
+    challenge: {
+      title: "Getting the numbers out of the plant was the part nobody had solved.",
+      bullets: [
+        { label: "Isolated production data", text: "SCADA, the historian and the field sheets each held part of the picture, and nothing ever brought them together." },
+        { label: "Manual daily reports", text: "Engineers rebuilt the same report by hand every morning before anyone could look at it." },
+        { label: "Analytics blocked by security", text: "BI tools and dashboards kept getting stopped at approval, because moving the information meant opening the OT network." },
+      ],
+    },
+    flow: ["Isolated sources", "Manual daily reports", "Blocked analytics", "Decisions made on yesterday's numbers"],
+    approach: {
+      title: "A platform the security team could approve.",
+      text: "Enquo designed a connection that reads from the historian and never writes back to it, keeping the OT network segmented under ISA-95 and IEC 62443. Everything lands in a single time-series model where the engineering calculations run on their own, and what each person sees depends on the role they hold and the classification level of what they're looking at. The stack mixes open source and proprietary components, chosen case by case against how sensitive each piece of information is.",
+    },
+    before: ["Isolated production data", "Reports rebuilt by hand", "Analytics blocked by security", "Wells without telemetry untracked"],
+    after: ["One governed production view", "Self-service reporting on demand", "Secure for OT by design", "Every access and query audited"],
+    impact: [
+      { value: "Live", label: "Operational monitoring across fields and wells" },
+      { value: "1", label: "Unified production model" },
+      { value: "100%", label: "Traceability on every access and query" },
+      { value: "By role", label: "Granular access control" },
+    ],
+    delivered: [
+      { label: "Data Engineering", text: "Built the ingestion path, the unified time-series model and the derived engineering calculations behind the operational view." },
+      { label: "OT/IT Integration & Architecture", text: "Designed the read-only, segmented connection to the historian under ISA-95 and IEC 62443, along with a mobile form for the wells that have no telemetry." },
+      { label: "BI, Reporting & Managed Services", text: "Created the live monitoring view and the self-service exports, and continues to run the platform day to day." },
+    ],
+    technologies: ["TimescaleDB", "Apache NiFi", "Apache Superset", "Grafana"],
+    businessImpact: {
+      title: "The morning report is already there when the shift starts.",
+      text: "Operations now watches fields, wells and surface facilities as they run, and engineers pull their own exports to PDF or Excel without opening a ticket with IT. None of that required loosening the security posture, because the plant network was never opened and every access and query stays on record.",
+    },
+    closingImage: "img/cases/production-monitoring-closing.webp",
+    closingAlt: "An operator at a control desk watching plant diagrams on three monitors, with the refinery visible through the window.",
+  },
+  {
+    slug: "construction-traceability",
+    num: "05",
+    industry: "Energy, Oil & Gas",
+    client: "Latin American integrated energy company",
+    category: "Project Traceability",
+    metric: "5 sources → 1 record",
+    metricShort: "5 sources → 1 record",
+    headline: "Planning, permits and construction connected end to end.",
+    cardHeadline: "Planning, permits and construction connected end to end.",
+    intro: "At one of Latin America's largest integrated energy companies, a well construction project runs for months, from the first plan all the way to the day the asset is handed over to operations, and along that stretch it left a trail in a different system at every step. Enquo built a single digital record per project, so that each location, permit and deliverable shares one identity and the history of the work stays somewhere anyone can see it.",
+    capabilities: ["Solution Architecture", "GIS + Engineering Integration", "Data Governance & Quality", "Workflow & Analytics"],
+    tags: ["Solution Architecture", "GIS + Engineering Integration", "Data Governance & Quality"],
+    image: "img/cases/construction-traceability.webp",
+    challenge: {
+      title: "Nobody could walk a project backwards.",
+      bullets: [
+        { label: "Scattered sources and files", text: "Petrel, Excel, Power BI, ArcGIS Pro and CAD each held a piece of the project, with nothing linking them to each other." },
+        { label: "Manual follow-up", text: "Reconstructing the state of a project meant calling whichever specialist happened to remember it." },
+        { label: "No end-to-end traceability", text: "Nothing connected the planning stage to the moment the asset finally went into operation." },
+      ],
+    },
+    flow: ["Scattered files", "Manual follow-up", "No continuous view", "Project status rebuilt from memory"],
+    approach: {
+      title: "One record that carries the project from the first plan to handover.",
+      text: "Enquo brought design, staking, permits, progress and handover into a single record per project. Every location, permit and deliverable inherits the same identity, and each approval captures who signed it and when. Progress then shows up on the map and in Power BI as the work moves, rather than being assembled afterwards by whoever gets asked.",
+    },
+    before: ["Information split across five systems", "Status rebuilt by asking specialists", "No continuous view from plan to operation", "Changes without owner or evidence"],
+    after: ["One digital record per project", "Shared view of status and progress", "Design, permits and construction connected", "Every change with owner, date and evidence"],
+    impact: [
+      { value: "1", label: "Digital record per project" },
+      { value: "Visible", label: "Status and progress on a shared view" },
+      { value: "Traceable", label: "Owner, date and evidence on every change" },
+      { value: "End to end", label: "From well plan to handover" },
+    ],
+    delivered: [
+      { label: "Solution Architecture", text: "Defined the project record, the identity every element shares, and the four stages it moves through: plan, stake out, authorize and build." },
+      { label: "GIS + Engineering Integration", text: "Connected design, field survey and geographic information so that adjustments made in the field travel back into the plan." },
+      { label: "Data Governance, Workflow & Analytics", text: "Built the approval flow that captures responsibility and evidence, along with the map and Power BI views that publish progress as it happens." },
+    ],
+    technologies: ["Petrel + CAD", "ArcGIS Pro / Field Maps", "Dataverse / Power Automate", "Microsoft Fabric / Power BI"],
+    businessImpact: {
+      title: "Nobody has to ask where a project stands.",
+      text: "Teams open the record and see where each site is, together with the permits, approvals and changes that got it there. Specialists stay on their own work instead of spending their time rebuilding a history for somebody else.",
+    },
+    closingImage: "img/cases/construction-traceability-closing.webp",
+    closingAlt: "A field engineer in orange coveralls and a hard hat reading a long printed plan that unrolls along the road to a well site.",
+  },
+  {
+    slug: "asset-sync",
+    num: "06",
+    industry: "Energy, Oil & Gas",
+    client: "Latin American integrated energy company",
+    category: "Asset Data Governance",
+    metric: "2 records → 1 ID",
+    metricShort: "2 records → 1 ID",
+    headline: "SAP and GIS describing the same asset the same way.",
+    cardHeadline: "SAP and GIS describing the same asset the same way.",
+    intro: "At one of Latin America's largest integrated energy companies, the same well lived in two places at once, as a technical record in SAP and as a geographic object in GIS, both correct in their own terms and each holding attributes the other one didn't. Enquo defined a single identity per asset and set the rules for which system governs which attribute, so that only validated changes get published and work orders reach the field with the location attached.",
+    capabilities: ["Solution Architecture", "SAP + GIS Integration", "Data Governance & Quality", "Managed Services"],
+    tags: ["Solution Architecture", "SAP + GIS Integration", "Data Governance & Quality"],
+    image: "img/cases/asset-sync.webp",
+    challenge: {
+      title: "The same well existed twice, and both versions were right.",
+      bullets: [
+        { label: "Isolated asset records", text: "SAP and GIS kept different attributes for the same asset, with no agreement on which one prevailed." },
+        { label: "Manual reconciliation", text: "Teams compared the two registers one asset at a time, with the well identifier as the only common thread." },
+        { label: "Work orders without location", text: "Maintenance and field crews worked from separate or outdated information, sometimes with no location at all." },
+      ],
+    },
+    flow: ["Isolated records", "Manual reconciliation", "Work orders without location", "Crews arriving without context"],
+    approach: {
+      title: "One identity per asset, and a clear rule for who governs what.",
+      text: "Enquo defined the common identifier and assigned each attribute to the system that governs it. APIs and events keep creations, changes and status aligned across SAP and GIS, while master data management catches duplicates and incomplete records before they spread any further. The lakehouse holds on to every version of what changed and who changed it.",
+    },
+    before: ["The same asset described two ways", "Records reconciled by hand", "Changes published without validation", "Orders issued without location"],
+    after: ["One identity per asset", "Controlled, automatic synchronization", "Only validated changes published, exceptions sent to review", "Orders carrying location and technical context"],
+    impact: [
+      { value: "1 ID", label: "Common per asset, SAP–GIS relationship governed" },
+      { value: "Automatic", label: "Synchronization, validated changes only" },
+      { value: "Traceable", label: "Origin, date and owner on every update" },
+      { value: "Connected", label: "Orders linked to the map" },
+    ],
+    delivered: [
+      { label: "Solution Architecture", text: "Defined the common identifier and established which system governs each attribute of the asset." },
+      { label: "SAP + GIS Integration", text: "Built the APIs and events that keep creations, changes and status aligned across both registers." },
+      { label: "Data Governance & Managed Services", text: "Implemented the rules that catch duplicates and send exceptions to review, published the consolidated view, and continues to run the synchronization." },
+    ],
+    technologies: ["SAP S/4HANA EAM", "SAP Integration Suite", "Informatica MDM", "ArcGIS Enterprise", "MS Fabric Lakehouse", "MS Power BI"],
+    businessImpact: {
+      title: "The crew arrives with the location and the technical context already in hand.",
+      text: "Maintenance and field teams work from the same asset, with consistent information and KPIs across the organization. Each update carries its origin, its date and the person behind it, so the record still holds up months later when somebody goes back to check it.",
+    },
+    closingImage: "img/cases/asset-sync-closing.webp",
+    closingAlt: "Two field workers walking from a pickup truck toward a wellhead on an open plain.",
   },
 ];
 

@@ -121,13 +121,20 @@ function Hero() {
   );
 }
 
-/** Sports & Media only (for now): use cases + insights linked from the sector. */
-function SectorProof() {
+/** Industries with published case studies: the `industry` its cases carry
+ *  in cases.ts and the label that introduces them. */
+const PROOF: Record<string, { industry: string; label: string }> = {
+  "sports-media": { industry: "Sports & Media", label: "Our Sports & Media use cases and insights" },
+  energy: { industry: "Energy, Oil & Gas", label: "Our Energy, Oil & Gas use cases and insights" },
+};
+
+/** Use cases + insights linked from the sector. */
+function SectorProof({ sector }: { sector: string }) {
   const { t, tr } = useLang();
-  const cases = tr(CASES);
+  const cases = tr(CASES.filter((c) => c.industry === PROOF[sector].industry));
   return (
     <div className="ind2__proof">
-      <span className="ind2__proof-label">{t("Our Sports & Media use cases and insights")}</span>
+      <span className="ind2__proof-label">{t(PROOF[sector].label)}</span>
       <ul className="ind2__proof-list">
         {cases.map((c) => (
           <li key={c.slug}>
@@ -206,7 +213,7 @@ function IndustryExplorer({ industries }: { industries: Industry[] }) {
             </li>
           ))}
         </ul>
-        {ind.key === "sports-media" && <SectorProof />}
+        {PROOF[ind.key] && <SectorProof sector={ind.key} />}
       </article>
     </div>
   );

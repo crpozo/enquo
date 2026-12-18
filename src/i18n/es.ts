@@ -1303,4 +1303,238 @@ export const ES: Record<string, string> = {
   "All insights": "Todos los insights",
   "The full text of this article is on its way.": "El texto completo de este artículo está en camino.",
   "Keep reading": "Sigue leyendo",
+
+  /* ---- Oil & Gas case studies (client revision 1) ---- */
+  "Latin American integrated energy company":
+    "Empresa energética integrada de América Latina",
+  "Operational Intelligence":
+    "Inteligencia operativa",
+  "Live production monitoring":
+    "Monitoreo de producción en vivo",
+  "Production monitoring rebuilt without touching the OT network.":
+    "Monitoreo de producción reconstruido sin tocar la red OT.",
+  "One of Latin America's largest integrated energy companies was already measuring its production continuously, well by well, but none of that information could leave the plant. Security policy kept it there, which meant engineers rebuilt the same report by hand every morning while the current numbers sat behind a boundary nobody was willing to open. Enquo built a production platform that reads from the historian in one direction only, so operations finally got a live view the security team could sign off on.":
+    "Una de las mayores empresas energéticas integradas de América Latina ya medía su producción de forma continua, pozo por pozo, pero nada de esa información podía salir de la planta. La política de seguridad la retenía ahí, así que los ingenieros reconstruían a mano el mismo reporte cada mañana mientras las cifras actuales quedaban detrás de un límite que nadie estaba dispuesto a abrir. Enquo construyó una plataforma de producción que lee del historiador en una sola dirección, y operaciones por fin tuvo una vista en vivo que el equipo de seguridad podía aprobar.",
+  "OT/IT Integration & Architecture":
+    "Integración y arquitectura OT/IT",
+  "BI & Reporting":
+    "BI y reportes",
+  "Getting the numbers out of the plant was the part nobody had solved.":
+    "Sacar las cifras de la planta era la parte que nadie había resuelto.",
+  "Isolated production data":
+    "Datos de producción aislados",
+  "SCADA, the historian and the field sheets each held part of the picture, and nothing ever brought them together.":
+    "SCADA, el historiador y las planillas de campo tenían cada uno una parte del panorama, y nada los reunía.",
+  "Manual daily reports":
+    "Reportes diarios manuales",
+  "Engineers rebuilt the same report by hand every morning before anyone could look at it.":
+    "Los ingenieros reconstruían a mano el mismo reporte cada mañana antes de que alguien pudiera verlo.",
+  "Analytics blocked by security":
+    "Analítica bloqueada por seguridad",
+  "BI tools and dashboards kept getting stopped at approval, because moving the information meant opening the OT network.":
+    "Las herramientas de BI y los tableros se frenaban en la aprobación, porque mover la información implicaba abrir la red OT.",
+  "Isolated sources":
+    "Fuentes aisladas",
+  "Blocked analytics":
+    "Analítica bloqueada",
+  "Decisions made on yesterday's numbers":
+    "Decisiones tomadas con las cifras de ayer",
+  "A platform the security team could approve.":
+    "Una plataforma que el equipo de seguridad podía aprobar.",
+  "Enquo designed a connection that reads from the historian and never writes back to it, keeping the OT network segmented under ISA-95 and IEC 62443. Everything lands in a single time-series model where the engineering calculations run on their own, and what each person sees depends on the role they hold and the classification level of what they're looking at. The stack mixes open source and proprietary components, chosen case by case against how sensitive each piece of information is.":
+    "Enquo diseñó una conexión que lee del historiador y nunca escribe en él, manteniendo la red OT segmentada según ISA-95 e IEC 62443. Todo llega a un único modelo de series de tiempo donde los cálculos de ingeniería corren solos, y lo que ve cada persona depende de su rol y del nivel de clasificación de lo que consulta. La plataforma combina componentes de código abierto y propietarios, elegidos caso por caso según la sensibilidad de cada dato.",
+  "Reports rebuilt by hand":
+    "Reportes reconstruidos a mano",
+  "Wells without telemetry untracked":
+    "Pozos sin telemetría sin seguimiento",
+  "One governed production view":
+    "Una vista de producción gobernada",
+  "Self-service reporting on demand":
+    "Reportes de autoservicio a demanda",
+  "Secure for OT by design":
+    "Seguro para OT por diseño",
+  "Every access and query audited":
+    "Cada acceso y consulta auditados",
+  "Operational monitoring across fields and wells":
+    "Monitoreo operativo en campos y pozos",
+  "Unified production model":
+    "Modelo de producción unificado",
+  "Traceability on every access and query":
+    "Trazabilidad en cada acceso y consulta",
+  "By role":
+    "Por rol",
+  "Granular access control":
+    "Control de acceso granular",
+  "Built the ingestion path, the unified time-series model and the derived engineering calculations behind the operational view.":
+    "Construyó la ruta de ingesta, el modelo unificado de series de tiempo y los cálculos de ingeniería derivados que sostienen la vista operativa.",
+  "Designed the read-only, segmented connection to the historian under ISA-95 and IEC 62443, along with a mobile form for the wells that have no telemetry.":
+    "Diseñó la conexión segmentada y de solo lectura al historiador según ISA-95 e IEC 62443, junto con un formulario móvil para los pozos sin telemetría.",
+  "BI, Reporting & Managed Services":
+    "BI, reportes y servicios gestionados",
+  "Created the live monitoring view and the self-service exports, and continues to run the platform day to day.":
+    "Creó la vista de monitoreo en vivo y las exportaciones de autoservicio, y sigue operando la plataforma día a día.",
+  "The morning report is already there when the shift starts.":
+    "El reporte de la mañana ya está ahí cuando empieza el turno.",
+  "Operations now watches fields, wells and surface facilities as they run, and engineers pull their own exports to PDF or Excel without opening a ticket with IT. None of that required loosening the security posture, because the plant network was never opened and every access and query stays on record.":
+    "Operaciones ahora observa campos, pozos e instalaciones de superficie mientras funcionan, y los ingenieros generan sus propias exportaciones a PDF o Excel sin abrir un ticket con TI. Nada de eso exigió relajar la seguridad, porque la red de la planta nunca se abrió y cada acceso y consulta queda registrado.",
+  "An operator at a control desk watching plant diagrams on three monitors, with the refinery visible through the window.":
+    "Un operador en una consola de control observa diagramas de la planta en tres monitores, con la refinería visible por la ventana.",
+  "Project Traceability":
+    "Trazabilidad de proyectos",
+  "5 sources → 1 record":
+    "5 fuentes → 1 registro",
+  "Planning, permits and construction connected end to end.":
+    "Planificación, permisos y construcción conectados de punta a punta.",
+  "At one of Latin America's largest integrated energy companies, a well construction project runs for months, from the first plan all the way to the day the asset is handed over to operations, and along that stretch it left a trail in a different system at every step. Enquo built a single digital record per project, so that each location, permit and deliverable shares one identity and the history of the work stays somewhere anyone can see it.":
+    "En una de las mayores empresas energéticas integradas de América Latina, un proyecto de construcción de pozo dura meses, desde el primer plan hasta el día en que el activo se entrega a operaciones, y en ese trayecto dejaba un rastro en un sistema distinto en cada paso. Enquo construyó un único registro digital por proyecto, para que cada locación, permiso y entregable comparta una identidad y la historia del trabajo quede donde cualquiera pueda verla.",
+  "Solution Architecture":
+    "Arquitectura de soluciones",
+  "GIS + Engineering Integration":
+    "Integración GIS + ingeniería",
+  "Data Governance & Quality":
+    "Gobierno y calidad de datos",
+  "Workflow & Analytics":
+    "Flujos de trabajo y analítica",
+  "Nobody could walk a project backwards.":
+    "Nadie podía recorrer un proyecto hacia atrás.",
+  "Scattered sources and files":
+    "Fuentes y archivos dispersos",
+  "Petrel, Excel, Power BI, ArcGIS Pro and CAD each held a piece of the project, with nothing linking them to each other.":
+    "Petrel, Excel, Power BI, ArcGIS Pro y CAD tenían cada uno una parte del proyecto, sin nada que los vinculara entre sí.",
+  "Manual follow-up":
+    "Seguimiento manual",
+  "Reconstructing the state of a project meant calling whichever specialist happened to remember it.":
+    "Reconstruir el estado de un proyecto implicaba llamar al especialista que casualmente lo recordara.",
+  "No end-to-end traceability":
+    "Sin trazabilidad de punta a punta",
+  "Nothing connected the planning stage to the moment the asset finally went into operation.":
+    "Nada conectaba la etapa de planificación con el momento en que el activo finalmente entraba en operación.",
+  "Scattered files":
+    "Archivos dispersos",
+  "No continuous view":
+    "Sin vista continua",
+  "Project status rebuilt from memory":
+    "Estado del proyecto reconstruido de memoria",
+  "One record that carries the project from the first plan to handover.":
+    "Un registro que lleva el proyecto desde el primer plan hasta la entrega.",
+  "Enquo brought design, staking, permits, progress and handover into a single record per project. Every location, permit and deliverable inherits the same identity, and each approval captures who signed it and when. Progress then shows up on the map and in Power BI as the work moves, rather than being assembled afterwards by whoever gets asked.":
+    "Enquo reunió diseño, replanteo, permisos, avance y entrega en un único registro por proyecto. Cada locación, permiso y entregable hereda la misma identidad, y cada aprobación registra quién la firmó y cuándo. El avance aparece en el mapa y en Power BI a medida que el trabajo progresa, en lugar de armarse después por quien reciba la pregunta.",
+  "Information split across five systems":
+    "Información repartida en cinco sistemas",
+  "Status rebuilt by asking specialists":
+    "Estado reconstruido preguntando a especialistas",
+  "No continuous view from plan to operation":
+    "Sin vista continua del plan a la operación",
+  "Changes without owner or evidence":
+    "Cambios sin responsable ni evidencia",
+  "One digital record per project":
+    "Un registro digital por proyecto",
+  "Shared view of status and progress":
+    "Vista compartida del estado y el avance",
+  "Design, permits and construction connected":
+    "Diseño, permisos y construcción conectados",
+  "Every change with owner, date and evidence":
+    "Cada cambio con responsable, fecha y evidencia",
+  "Digital record per project":
+    "Registro digital por proyecto",
+  "Visible":
+    "Visible",
+  "Status and progress on a shared view":
+    "Estado y avance en una vista compartida",
+  "Traceable":
+    "Trazable",
+  "Owner, date and evidence on every change":
+    "Responsable, fecha y evidencia en cada cambio",
+  "End to end":
+    "De punta a punta",
+  "From well plan to handover":
+    "Del plan de pozo a la entrega",
+  "Defined the project record, the identity every element shares, and the four stages it moves through: plan, stake out, authorize and build.":
+    "Definió el registro del proyecto, la identidad que comparte cada elemento y las cuatro etapas que recorre: planificar, replantear, autorizar y construir.",
+  "Connected design, field survey and geographic information so that adjustments made in the field travel back into the plan.":
+    "Conectó diseño, levantamiento de campo e información geográfica para que los ajustes hechos en campo regresen al plan.",
+  "Data Governance, Workflow & Analytics":
+    "Gobierno de datos, flujos de trabajo y analítica",
+  "Built the approval flow that captures responsibility and evidence, along with the map and Power BI views that publish progress as it happens.":
+    "Construyó el flujo de aprobación que registra responsabilidad y evidencia, junto con las vistas de mapa y Power BI que publican el avance mientras ocurre.",
+  "Nobody has to ask where a project stands.":
+    "Nadie tiene que preguntar en qué está un proyecto.",
+  "Teams open the record and see where each site is, together with the permits, approvals and changes that got it there. Specialists stay on their own work instead of spending their time rebuilding a history for somebody else.":
+    "Los equipos abren el registro y ven dónde está cada sitio, junto con los permisos, aprobaciones y cambios que lo llevaron ahí. Los especialistas siguen en su propio trabajo en lugar de dedicar su tiempo a reconstruir una historia para otra persona.",
+  "A field engineer in orange coveralls and a hard hat reading a long printed plan that unrolls along the road to a well site.":
+    "Un ingeniero de campo con overol naranja y casco lee un largo plano impreso que se desenrolla por el camino hacia un pozo.",
+  "Asset Data Governance":
+    "Gobierno de datos de activos",
+  "2 records → 1 ID":
+    "2 registros → 1 ID",
+  "SAP and GIS describing the same asset the same way.":
+    "SAP y GIS describiendo el mismo activo de la misma manera.",
+  "At one of Latin America's largest integrated energy companies, the same well lived in two places at once, as a technical record in SAP and as a geographic object in GIS, both correct in their own terms and each holding attributes the other one didn't. Enquo defined a single identity per asset and set the rules for which system governs which attribute, so that only validated changes get published and work orders reach the field with the location attached.":
+    "En una de las mayores empresas energéticas integradas de América Latina, el mismo pozo vivía en dos lugares a la vez: como registro técnico en SAP y como objeto geográfico en GIS, ambos correctos en sus propios términos y cada uno con atributos que el otro no tenía. Enquo definió una única identidad por activo y fijó las reglas de qué sistema gobierna cada atributo, para que solo se publiquen los cambios validados y las órdenes de trabajo lleguen al campo con la ubicación incluida.",
+  "SAP + GIS Integration":
+    "Integración SAP + GIS",
+  "The same well existed twice, and both versions were right.":
+    "El mismo pozo existía dos veces, y ambas versiones eran correctas.",
+  "Isolated asset records":
+    "Registros de activos aislados",
+  "SAP and GIS kept different attributes for the same asset, with no agreement on which one prevailed.":
+    "SAP y GIS guardaban atributos distintos del mismo activo, sin acuerdo sobre cuál prevalecía.",
+  "Teams compared the two registers one asset at a time, with the well identifier as the only common thread.":
+    "Los equipos comparaban los dos registros activo por activo, con el identificador del pozo como único hilo común.",
+  "Work orders without location":
+    "Órdenes de trabajo sin ubicación",
+  "Maintenance and field crews worked from separate or outdated information, sometimes with no location at all.":
+    "Mantenimiento y las cuadrillas de campo trabajaban con información separada o desactualizada, a veces sin ninguna ubicación.",
+  "Isolated records":
+    "Registros aislados",
+  "Crews arriving without context":
+    "Cuadrillas que llegan sin contexto",
+  "One identity per asset, and a clear rule for who governs what.":
+    "Una identidad por activo y una regla clara de quién gobierna qué.",
+  "Enquo defined the common identifier and assigned each attribute to the system that governs it. APIs and events keep creations, changes and status aligned across SAP and GIS, while master data management catches duplicates and incomplete records before they spread any further. The lakehouse holds on to every version of what changed and who changed it.":
+    "Enquo definió el identificador común y asignó cada atributo al sistema que lo gobierna. Las APIs y los eventos mantienen alineados las altas, los cambios y el estado entre SAP y GIS, mientras la gestión de datos maestros detecta duplicados y registros incompletos antes de que se propaguen. El lakehouse conserva cada versión de lo que cambió y quién lo cambió.",
+  "The same asset described two ways":
+    "El mismo activo descrito de dos maneras",
+  "Records reconciled by hand":
+    "Registros conciliados a mano",
+  "Changes published without validation":
+    "Cambios publicados sin validación",
+  "Orders issued without location":
+    "Órdenes emitidas sin ubicación",
+  "One identity per asset":
+    "Una identidad por activo",
+  "Controlled, automatic synchronization":
+    "Sincronización automática y controlada",
+  "Only validated changes published, exceptions sent to review":
+    "Solo se publican cambios validados; las excepciones van a revisión",
+  "Orders carrying location and technical context":
+    "Órdenes con ubicación y contexto técnico",
+  "Common per asset, SAP–GIS relationship governed":
+    "Común por activo, relación SAP–GIS gobernada",
+  "Automatic":
+    "Automática",
+  "Synchronization, validated changes only":
+    "Sincronización, solo cambios validados",
+  "Origin, date and owner on every update":
+    "Origen, fecha y responsable en cada actualización",
+  "Connected":
+    "Conectadas",
+  "Orders linked to the map":
+    "Órdenes vinculadas al mapa",
+  "Defined the common identifier and established which system governs each attribute of the asset.":
+    "Definió el identificador común y estableció qué sistema gobierna cada atributo del activo.",
+  "Built the APIs and events that keep creations, changes and status aligned across both registers.":
+    "Construyó las APIs y los eventos que mantienen alineados las altas, los cambios y el estado en ambos registros.",
+  "Data Governance & Managed Services":
+    "Gobierno de datos y servicios gestionados",
+  "Implemented the rules that catch duplicates and send exceptions to review, published the consolidated view, and continues to run the synchronization.":
+    "Implementó las reglas que detectan duplicados y envían las excepciones a revisión, publicó la vista consolidada y sigue operando la sincronización.",
+  "The crew arrives with the location and the technical context already in hand.":
+    "La cuadrilla llega con la ubicación y el contexto técnico ya en mano.",
+  "Maintenance and field teams work from the same asset, with consistent information and KPIs across the organization. Each update carries its origin, its date and the person behind it, so the record still holds up months later when somebody goes back to check it.":
+    "Mantenimiento y los equipos de campo trabajan sobre el mismo activo, con información y KPIs consistentes en toda la organización. Cada actualización lleva su origen, su fecha y la persona responsable, de modo que el registro sigue siendo válido meses después, cuando alguien vuelve a revisarlo.",
+  "Two field workers walking from a pickup truck toward a wellhead on an open plain.":
+    "Dos trabajadores de campo caminan desde una camioneta hacia un cabezal de pozo en una llanura abierta.",
+  "Our Energy, Oil & Gas use cases and insights":
+    "Nuestros casos e insights en Energía, Petróleo y Gas",
 };
