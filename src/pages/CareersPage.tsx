@@ -1,4 +1,3 @@
-import { FinalCTA } from "../components/sections/FinalCTA";
 import { useReveal } from "../hooks/useReveal";
 import { useLang } from "../i18n/lang";
 import { PageHeroArt } from "../components/sections/PageHeroArt";
@@ -18,12 +17,6 @@ const ROLES: Role[] = [
     blurb: "Instrument AI rollouts at the operator level. The bar is adoption that survives the first quarter, not just the demo." },
   { num: "06", title: "Quality Engineering Lead", team: "Run", location: "Remote (Americas)", type: "Full-time",
     blurb: "Build the test infrastructure that lets us release on Fridays. Regression bugs are a leadership-visible metric here." },
-];
-
-const VALUES = [
-  { num: "01", title: "Stay through it", body: "We don’t leave at go-live. If you want to ship and walk, this isn’t the team." },
-  { num: "02", title: "Numbers, not narratives", body: "We’d rather show a production metric than a slide. Public-facing case studies cite the metric." },
-  { num: "03", title: "Operators welcome", body: "We hire from operations more than from consulting. The work happens where the system runs." },
 ];
 
 /* Life at Enquo — what the day-to-day looks like (filler until the people
@@ -61,13 +54,10 @@ function RoleRow({ role }: { role: Role }) {
 
 export function CareersPage() {
   const heroRef = useReveal<HTMLDivElement>();
-  const valuesRef = useReveal<HTMLDivElement>();
   const lifeRef = useReveal<HTMLDivElement>();
-  const hubRef = useReveal<HTMLDivElement>();
   const rolesRef = useReveal<HTMLDivElement>();
   const { t, tr } = useLang();
   const roles = tr(ROLES);
-  const values = tr(VALUES);
   const life = tr(LIFE);
   const benefits = tr(BENEFITS);
 
@@ -83,30 +73,11 @@ export function CareersPage() {
           </div>
           <div className="page-hero__inner reveal" ref={heroRef}>
             <h1 className="page-hero__title">
-              {t("We’re hiring for the part")} <em>{t("after")}</em> {t("the demo.")}
+              {t("Join us for")} <em>{t("the long haul.")}</em>
             </h1>
             <p className="page-hero__lead">
-              {t("The team is structured around three stages, Design, Build, Run, and one accountability: the people who design the system are the people who operate it.")}
+              {t("The team is structured around three stages: Design, Build, Run, and one accountability. The team who designs the system is the same team who operates it.")}
             </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="how-we-work">
-        <div className="wrap-lg">
-          <div className="sec-label">
-            <span className="num">{t("§02 · How we work")}</span>
-            <span>{t("Three constants")}</span>
-            <span className="dash" />
-          </div>
-          <div className="page-careers__values" ref={valuesRef}>
-            {values.map((v) => (
-              <article key={v.num} className="page-careers__value">
-                <span className="page-careers__value-num">{v.num}</span>
-                <h3 className="page-careers__value-title">{v.title}</h3>
-                <p className="page-careers__value-body">{v.body}</p>
-              </article>
-            ))}
           </div>
         </div>
       </section>
@@ -114,7 +85,7 @@ export function CareersPage() {
       <section className="section car-life" id="life">
         <div className="wrap-lg">
           <div className="sec-label">
-            <span className="num">{t("§03 · Life at Enquo")}</span>
+            <span className="num">{t("§02 · Life at Enquo")}</span>
             <span>{t("How the week actually goes")}</span>
             <span className="dash" />
           </div>
@@ -135,34 +106,10 @@ export function CareersPage() {
         </div>
       </section>
 
-      <section className="section car-hub" id="ecuador-hub">
-        <div className="wrap-lg">
-          <div className="car-hub__grid reveal" ref={hubRef}>
-            <figure className="car-hub__media" aria-hidden="true">
-              <img src={import.meta.env.BASE_URL + "img/careers/ecuador-hub-team.webp"} alt="" loading="lazy" data-parallax-img />
-            </figure>
-            <div>
-              <span className="car-hub__eyebrow">{t("Ecuador Hub")}</span>
-              <h2 className="car-hub__title">{t("Engineering from Ecuador, for clients across the Americas.")}</h2>
-              <p className="car-hub__copy">
-                {t("Our Ecuador hub is where a growing part of Enquo’s engineering, data and operations work happens: same engagements, same standards, same on-call, working in the same time zones as our clients in North America.")}
-              </p>
-              <p className="car-hub__copy">
-                {t("If you are an engineer, data specialist or operator in Ecuador looking to work on enterprise systems that stay in production, we’d like to hear from you.")}
-              </p>
-              <a className="btn" href="mailto:careers@enquo.com?subject=Ecuador%20Hub">
-                {t("Join the Ecuador Hub")}
-                <svg className="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="section" id="open-roles">
         <div className="wrap-lg">
           <div className="sec-label">
-            <span className="num">{t("§04 · Open roles")}</span>
+            <span className="num">{t("§03 · Open roles")}</span>
             <span>{roles.length} {t("positions")}</span>
             <span className="dash" />
           </div>
@@ -175,7 +122,6 @@ export function CareersPage() {
         </div>
       </section>
 
-      <FinalCTA />
     </>
   );
 }
