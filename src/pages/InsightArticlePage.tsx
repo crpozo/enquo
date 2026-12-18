@@ -57,8 +57,19 @@ function Article({ raw }: { raw: Insight }) {
           )}
           {ins.body ? (
             ins.body.map((b, i) =>
-              b.type === "h2" ? <h2 key={i}>{b.text}</h2>
+              b.type === "ul" ? (
+                <ul key={i}>
+                  {b.items.map((item) => {
+                    const cut = item.indexOf(": ");
+                    return cut < 0 ? <li key={item}>{item}</li> : (
+                      <li key={item}><strong>{item.slice(0, cut + 1)}</strong>{item.slice(cut + 1)}</li>
+                    );
+                  })}
+                </ul>
+              )
+              : b.type === "h2" ? <h2 key={i}>{b.text}</h2>
               : b.type === "quote" ? <blockquote key={i}>{b.text}</blockquote>
+              : b.type === "source" ? <p key={i} className="art-body__source">{b.text}</p>
               : <p key={i}>{b.text}</p>,
             )
           ) : (

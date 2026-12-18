@@ -969,3 +969,11 @@
     linear-gradient(to right, rgba(5,5,9,0.9) 0%, rgba(5,5,9,0.74) 45%, rgba(5,5,9,0.38) 80%, rgba(5,5,9,0.28) 100%),
     linear-gradient(to bottom, rgba(5,5,9,0.45) 0%, rgba(5,5,9,0.1) 35%, #0A0A0F 100%);
 }
+/* Article lists and source lines (client articles, revision 1). */
+.art-body__col ul { margin: 0 0 22px; padding-left: 22px; display: grid; gap: 12px; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.6; color: var(--ink-2); }
+.art-body__col ul strong { color: var(--ink); font-weight: 500; }
+.art-body__col .art-body__source { margin: -6px 0 22px; padding-left: 14px; border-left: 2px solid var(--hairline-2); font-size: 13px; line-height: 1.5; letter-spacing: 0.02em; color: var(--muted); }
+/* Two cards fill the row instead of leaving an empty third column. */
+@media (min-width: 901px) { .insight-grid[data-count="2"] { grid-template-columns: repeat(2, 1fr); } }
+/* Technology names without a logo: keep long ones off the tile edges. */
+.cd-techlogos li > span:only-child { padding: 0 12px; text-align: center; overflow-wrap: anywhere; }

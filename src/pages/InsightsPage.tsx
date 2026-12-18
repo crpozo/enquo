@@ -104,7 +104,7 @@ export function InsightsPage() {
             <span className="dash" />
           </div>
 
-          <div className="insight-grid">
+          <div className="insight-grid" data-count={rest.length}>
             {rest.map((ins) => (
               <InsightCard key={ins.num} ins={ins} />
             ))}
