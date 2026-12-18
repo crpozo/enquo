@@ -728,7 +728,7 @@
 }
 
 /* technologies: a 2×2 table of square cells sharing 1px borders, flat
-   background, logos at a per-brand optical height (--logo-h, in px at a 184px
+   background and no hover state (the cells are not links), logos at a per-brand optical height (--logo-h, in px at a 184px
    cell) that scales with the cell */
 .cd-tech .cd-techlogos {
   list-style: none; margin: 0; padding: 0; max-width: 380px;
@@ -741,9 +741,7 @@
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
   border: 0; border-right: 1px solid var(--hairline-2); border-bottom: 1px solid var(--hairline-2); border-radius: 0;
   background: var(--bg-2);
-  transition: background-color 200ms ease;
 }
-.cd-tech .cd-techlogos li:hover { background: var(--bg-3); }
 .cd-techlogos img { display: block; width: auto; height: calc(var(--logo-h) * 100cqi / 184); max-width: 78%; object-fit: contain; }
 .cd-techlogos span { font-size: 14px; font-weight: 600; color: var(--ink); }
 .cd-techlogos .cd-techlogos__label { font-size: 14px; font-weight: 500; color: var(--ink); letter-spacing: 0; }
@@ -751,7 +749,6 @@
 :root[data-theme="light"] .cd-techlogos__img--on-dark { display: none !important; }
 :root[data-theme="light"] .cd-techlogos__img--on-light { display: block !important; }
 :root[data-theme="light"] .cd-techlogos img[data-mono] { filter: brightness(0); }
-@media (prefers-reduced-motion: reduce) { .cd-tech .cd-techlogos li { transition: none; } }
 
 /* ---------- Who We Are on white (always-light page) ---------- */
 :root[data-page-theme="light"] .who2-block--shade { background: var(--bg-3); }

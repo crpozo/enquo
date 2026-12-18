@@ -38,7 +38,7 @@ function TechLogos({ items }: { items: string[] }) {
       {items.map((x) => {
         const logo = TECH_LOGO[x];
         return (
-          <li key={x} title={x} style={logo ? ({ "--logo-h": logo.h } as React.CSSProperties) : undefined}>
+          <li key={x} style={logo ? ({ "--logo-h": logo.h } as React.CSSProperties) : undefined}>
             {!logo && <span>{x}</span>}
             {logo && (
               <img
