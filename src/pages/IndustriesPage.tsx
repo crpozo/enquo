@@ -288,7 +288,6 @@ function JumpTabs({ industries, onJump }: { industries: Industry[]; onJump: (key
 
   return (
     <div className="page-ind__tabs" role="tablist" ref={barRef}>
-      <span className="page-ind__tabs-label">{t("Jump to,")} </span>
       {industries.map((i) => (
         <button
           key={i.key}

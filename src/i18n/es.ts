@@ -443,7 +443,6 @@ export const ES: Record<string, string> = {
     "Seis verticales, un mismo manual: datos, tecnología y ejecución aplicados a resultados operativos. Los dolores cambian según el sector; la disciplina que los resuelve, no.",
   "§02 · Industries": "§02 · Industrias",
   "Where we operate": "Dónde operamos",
-  "Jump to,": "Ir a,",
   "What we hear from your team": "Lo que escuchamos de tu equipo",
   "How Enquo helps": "Cómo ayuda Enquo",
   "Explore the services behind it": "Explora los servicios detrás",
@@ -810,10 +809,13 @@ export const ES: Record<string, string> = {
   /* ---------- Insights ---------- */
   "§01 · Insights": "§01 · Insights",
   "Field notes, essays, briefs": "Notas de campo, ensayos, briefs",
-  "The lessons live": "Las lecciones viven",
+  "Lessons": "Lecciones",
+  "from the field": "desde el terreno",
+  "We build systems that": "Construimos sistemas que",
+  "move business forward.": "hacen avanzar tu negocio.",
   "in production": "en producción",
-  "Short essays and field notes from the engagements we run. No think-pieces — only what we learned because something broke at 02:00 and we had to fix it.":
-    "Ensayos breves y notas de campo de los proyectos que operamos. Sin columnas de opinión: solo lo que aprendimos porque algo se rompió a las 02:00 y tuvimos que arreglarlo.",
+  "Short essays and field notes from the engagements we run. These are the value-generating insights we apply to every project and share with all our clients.":
+    "Ensayos breves y notas de campo de los proyectos que llevamos. Son los aprendizajes que generan valor, los que aplicamos en cada proyecto y compartimos con todos nuestros clientes.",
   "If we didn’t learn it from a production system, we don’t publish it.":
     "Si no lo aprendimos de un sistema en producción, no lo publicamos.",
   "§02 · Featured": "§02 · Destacado",

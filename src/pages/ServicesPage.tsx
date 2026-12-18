@@ -336,7 +336,7 @@ export function ServicesPage() {
           </div>
           <div className="page-hero__inner reveal" ref={heroRef}>
             <h1 className="page-hero__title">
-              {t("Let’s build what")} <em>{t("your business needs.")}</em>
+              {t("We build systems that")} <em>{t("move business forward.")}</em>
             </h1>
             <p className="page-hero__lead">
               {t("From defining the right path to building and running the technology behind it, Enquo works with you from wherever you need us.")}

@@ -180,13 +180,10 @@ export function InsightsPage() {
 
           <div className="page-hero__inner reveal" ref={heroRef}>
             <h1 className="page-hero__title">
-              {t("The lessons live")} <em>{t("in production")}</em>.
+              {t("Lessons")} <em>{t("from the field")}</em>.
             </h1>
             <p className="page-hero__lead">
-              {t("Short essays and field notes from the engagements we run. No think-pieces — only what we learned because something broke at 02:00 and we had to fix it.")}
-            </p>
-            <p className="page-hero__statement">
-              <span className="page-hero__statement-mark" /> {t("If we didn’t learn it from a production system, we don’t publish it.")}
+              {t("Short essays and field notes from the engagements we run. These are the value-generating insights we apply to every project and share with all our clients.")}
             </p>
           </div>
         </div>
