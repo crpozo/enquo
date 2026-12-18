@@ -861,9 +861,10 @@ export const ES: Record<string, string> = {
   "Meet Enquo": "Conoce a Enquo",
   "What we believe": "En qué creemos",
   "Good technology starts with understanding the business behind it.": "La buena tecnología empieza por entender el negocio que hay detrás.",
-  "Before architecture, platforms, or code, we work to understand how the business operates, where technology is getting in the way, and where better systems can create meaningful value. That context stays with the team throughout the work, from the first design decisions to the systems. That shapes how we work:":
-    "Antes de la arquitectura, las plataformas o el código, trabajamos para entender cómo opera el negocio, dónde la tecnología estorba y dónde mejores sistemas pueden crear valor real. Ese contexto acompaña al equipo durante todo el trabajo, desde las primeras decisiones de diseño hasta los sistemas. Y define cómo trabajamos:",
-  "Stay close to the problem.": "Mantenerse cerca del problema.",
+  "Before building anything, we work to understand how the business operates, where technology is getting in the way, and where better systems can create meaningful value.":
+    "Antes de construir cualquier cosa, trabajamos para entender cómo opera el negocio, dónde la tecnología está estorbando y dónde mejores sistemas pueden crear valor real.",
+  "Think business first.":
+    "Piensa primero en el negocio.",
   "The people making technical decisions understand the business context behind them.": "Quienes toman las decisiones técnicas entienden el contexto de negocio que hay detrás.",
   "Build around outcomes.": "Construir alrededor de resultados.",
   "Success is measured by what the work improves for the business, not simply by what gets delivered.": "El éxito se mide por lo que el trabajo mejora para el negocio, no solo por lo que se entrega.",
@@ -912,7 +913,9 @@ export const ES: Record<string, string> = {
   "Bring us the problem you’re trying to solve. We’ll bring the people who can help move it forward.": "Tráenos el problema que intentas resolver. Nosotros traemos a las personas que pueden hacerlo avanzar.",
 
   /* ---------- Careers additions ---------- */
-  "§03 · Life at Enquo": "§03 · La vida en Enquo",
+  "Join us for": "Únete a nosotros",
+  "the long haul.": "a largo plazo.",
+  "§02 · Life at Enquo": "§02 · La vida en Enquo",
   "How the week actually goes": "Cómo es la semana de verdad",
   "Small teams, real ownership": "Equipos pequeños, responsabilidad real",
   "You work on one engagement at a time, with the architect, the engineers and the operators in the same room.": "Trabajas en un proyecto a la vez, con el arquitecto, los ingenieros y los operadores en la misma sala.",
@@ -936,7 +939,7 @@ export const ES: Record<string, string> = {
   "If you are an engineer, data specialist or operator in Ecuador looking to work on enterprise systems that stay in production, we’d like to hear from you.":
     "Si eres ingeniero, especialista en datos u operador en Ecuador y quieres trabajar en sistemas empresariales que se quedan en producción, queremos conocerte.",
   "Join the Ecuador Hub": "Únete al Hub Ecuador",
-  "§04 · Open roles": "§04 · Vacantes abiertas",
+  "§03 · Open roles": "§03 · Vacantes abiertas",
   "Nothing that fits right now? Send us a note anyway:": "¿Nada que encaje ahora mismo? Escríbenos igual:",
 
   /* ---------- Partnerships additions ---------- */
@@ -1052,8 +1055,8 @@ export const ES: Record<string, string> = {
   "We’re hiring for the part": "Contratamos para la parte de",
   "after": "después",
   "the demo.": "de la demo.",
-  "The team is structured around three stages, Design, Build, Run, and one accountability: the people who design the system are the people who operate it.":
-    "El equipo se organiza en tres etapas, Diseño, Construcción y Operación, y una sola responsabilidad: quienes diseñan el sistema son quienes lo operan.",
+  "The team is structured around three stages: Design, Build, Run, and one accountability. The team who designs the system is the same team who operates it.":
+    "El equipo se organiza en tres etapas: Diseño, Construcción y Operación, y una sola responsabilidad. El equipo que diseña el sistema es el mismo que lo opera.",
   "§02 · How we work": "§02 · Cómo trabajamos",
   "Three constants": "Tres constantes",
   "Stay through it": "Quedarse hasta el final",
@@ -1064,7 +1067,6 @@ export const ES: Record<string, string> = {
     "Preferimos mostrar una métrica de producción antes que una diapositiva. Los casos públicos citan la métrica.",
   "We hire from operations more than from consulting. The work happens where the system runs.":
     "Contratamos más desde operaciones que desde consultoría. El trabajo ocurre donde corre el sistema.",
-  "§03 · Open roles": "§03 · Vacantes abiertas",
   "positions": "posiciones",
   "Industry": "Industria",
   "Solution Architect": "Arquitecto/a de soluciones",

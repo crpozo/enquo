@@ -9,7 +9,7 @@ import { StatCounter } from "../components/sections/StatCounter";
    Copy — 10/09 board, Who We Are rewrite
    ============================================================ */
 const BELIEFS = [
-  { num: "01", title: "Stay close to the problem.", text: "The people making technical decisions understand the business context behind them." },
+  { num: "01", title: "Think business first.", text: "The people making technical decisions understand the business context behind them." },
   { num: "02", title: "Build around outcomes.", text: "Success is measured by what the work improves for the business, not simply by what gets delivered." },
   { num: "03", title: "Think beyond go-live.", text: "Reliability and operation are considered from the beginning because production is where the work has to prove itself." },
 ];
@@ -26,19 +26,6 @@ const PROOF = [
   { value: "30+", label: "Enterprise clients across 6 industries" },
   { value: "98%", label: "Client retention through multi-year programs" },
   { value: "$3B+", label: "Value delivered across engagements" },
-];
-
-const TRUST = [
-  { tag: "Security", title: "Your data stays under your control.", text: "We work within client environments using the access, logging, and security controls required for the engagement." },
-  { tag: "Reliability", title: "Production is part of the design.", text: "Monitoring, rollback paths, and acceptance criteria are established before go-live so systems are built to operate reliably." },
-  { tag: "Governance & Compliance", title: "Controls are considered from the start.", text: "Applicable regulatory and audit requirements are incorporated into the work early and kept traceable through delivery." },
-  { tag: "Responsible AI", title: "AI needs operational guardrails.", text: "When AI is in scope, explainability, monitoring, confidence thresholds, and human oversight are considered as part of the system." },
-];
-
-const PLACES = [
-  { city: "New York", country: "United States", lines: ["1270 Ave of the Americas", "New York, NY 10020"] },
-  { city: "Ridgefield Park", country: "United States", lines: ["100 Challenger Road, Suite 101", "Ridgefield Park, NJ 07660"] },
-  { city: "Ecuador Hub", country: "Ecuador", lines: ["Engineering and delivery hub", "Serving clients across the Americas"] },
 ];
 
 /* Collage grid: 1 = main (left, two rows tall), 2 = top right, 3 and 4 fill the bottom-right row. */
@@ -68,9 +55,6 @@ function Hero() {
           <p className="page-hero__lead who2-hero__lead2">
             {t("Our teams stay involved from the first decisions through production, bringing the context, technical depth, and accountability needed to keep the work moving.")}
           </p>
-          <a className="btn" href="#believe">
-            {t("Meet Enquo")} <span aria-hidden="true">↓</span>
-          </a>
         </div>
       </div>
     </section>
@@ -91,7 +75,7 @@ function Believe() {
             <h2 className="who2-title">{t("Good technology starts with understanding the business behind it.")}</h2>
           </div>
           <p className="who2-prose">
-            {t("Before architecture, platforms, or code, we work to understand how the business operates, where technology is getting in the way, and where better systems can create meaningful value. That context stays with the team throughout the work, from the first design decisions to the systems. That shapes how we work:")}
+            {t("Before building anything, we work to understand how the business operates, where technology is getting in the way, and where better systems can create meaningful value.")}
           </p>
         </div>
         <ol className="who2-beliefs reveal" ref={listRef}>
@@ -193,60 +177,6 @@ function Proof() {
   );
 }
 
-function Trust() {
-  const ref = useReveal<HTMLDivElement>();
-  const gridRef = useReveal<HTMLDivElement>();
-  const { t, tr } = useLang();
-  const trust = tr(TRUST);
-  return (
-    <section className="section who2-block" id="trust">
-      <div className="wrap-lg">
-        <div className="who2-grid reveal" ref={ref}>
-          <div>
-            <span className="who2-label">{t("Built into the work")}</span>
-            <h2 className="who2-title">{t("Trust is designed into the work.")}</h2>
-          </div>
-          <p className="who2-prose">
-            {t("Enterprise systems carry real operational responsibility. Security, governance, compliance, and reliability are considered from the beginning and carried through production.")}
-          </p>
-        </div>
-        <div className="who2-trust reveal" ref={gridRef}>
-          {trust.map((x, i) => (
-            <article key={x.tag} style={{ transitionDelay: `${i * 100}ms` }}>
-              <span className="who2-trust__tag">{x.tag}</span>
-              <h3>{x.title}</h3>
-              <p>{x.text}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Places() {
-  const ref = useReveal<HTMLDivElement>();
-  const { t, tr } = useLang();
-  const places = tr(PLACES);
-  return (
-    <section className="section who2-block who2-block--shade" id="where">
-      <div className="wrap-lg">
-        <span className="who2-label">{t("Where we are")}</span>
-        <h2 className="who2-title">{t("Global teams, local time.")}</h2>
-        <div className="who2-places reveal" ref={ref}>
-          {places.map((p, i) => (
-            <div className="who2-place" key={p.city} style={{ transitionDelay: `${i * 100}ms` }}>
-              <h3>{p.city}</h3>
-              <span className="who2-place__country">{p.country}</span>
-              <p>{p.lines[0]}<br />{p.lines[1]}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Closing() {
   const ref = useReveal<HTMLDivElement>();
   const { t } = useLang();
@@ -281,8 +211,6 @@ export function WhoWeArePage() {
       <Together />
       <People />
       <Proof />
-      <Trust />
-      <Places />
       <Closing />
     </>
   );
