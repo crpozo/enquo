@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 
 import { useReveal } from "../../hooks/useReveal";
 import { useLang } from "../../i18n/lang";
@@ -45,11 +44,11 @@ function Point({ p, active, delay }: { p: (typeof POINTS)[number]; active: boole
 
 /**
  * Proven impact — big, coloured numbers with no boxes that count up as the
- * block enters view, followed by the invitation into the case studies.
+ * block enters view. Opens the Case Studies page (it sat on the home until
+ * client revision 1).
  */
 export function Proof() {
   const headRef = useReveal<HTMLDivElement>();
-  const teaseRef = useReveal<HTMLDivElement>();
   const numsRef = useRef<HTMLDListElement | null>(null);
   const [active, setActive] = useState(false);
   const { t, tr } = useLang();
@@ -82,24 +81,6 @@ export function Proof() {
             <Point key={p.label} p={p} active={active} delay={i * 140} />
           ))}
         </dl>
-
-        {/* Case-studies teaser — a quiet full-bleed band. */}
-        <div className="proof__tease reveal" ref={teaseRef}>
-          <div className="proof__tease-body">
-            <h3 className="proof__tease-title">
-              {t("Want to see how 7 days of reporting became less than an hour?")}
-            </h3>
-            <p className="proof__tease-copy">
-              {t("Explore the work behind the results and see how Enquo solves complex enterprise challenges in practice.")}
-            </p>
-          </div>
-          <Link className="btn btn--primary proof__tease-btn" to="/case-studies">
-            {t("Explore our case studies")}
-            <svg className="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M5 12h14M13 5l7 7-7 7" />
-            </svg>
-          </Link>
-        </div>
       </div>
     </section>
   );

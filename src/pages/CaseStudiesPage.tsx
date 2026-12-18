@@ -4,6 +4,7 @@ import { CASES, imageCut, type CaseStudy } from "../data/cases";
 import { useReveal } from "../hooks/useReveal";
 import { useLang } from "../i18n/lang";
 import { PageHeroArt } from "../components/sections/PageHeroArt";
+import { Proof } from "../components/sections/Proof";
 
 /* ============================================================
    Flash cards — CASE · 01 / industry / main metric / headline /
@@ -65,6 +66,8 @@ export function CaseStudiesPage() {
           </div>
         </div>
       </section>
+
+      <Proof />
 
       <section className="section" id="cases">
         <div className="wrap-lg">
