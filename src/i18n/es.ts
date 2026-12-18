@@ -1292,4 +1292,5 @@ export const ES: Record<string, string> = {
     "Recibe lo último sobre IA, tecnología empresarial e innovación digital, junto con ideas útiles, noticias de la industria y anuncios especiales de Enquo.",
   "Enter your email address": "Escribe tu correo electrónico",
   "Subscribe": "Suscribirme",
+  "Explore Discover": "Explora Descubrir",
 };

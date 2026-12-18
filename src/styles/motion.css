@@ -267,3 +267,89 @@
 @media (max-width: 1000px) { .home-cases__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .home-cases__grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .home-cases__grid .home-case { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- Home · stage explorer (client revision 1) ----------
+   Four boxed stages; the one pointed at opens its panel underneath. The
+   boxes, the +/− mark and the progress line on the open stage are the cues
+   that it is interactive. */
+.stg { margin-top: clamp(28px, 3vw, 44px); }
+.stg__tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.stg__tab {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--hairline-2); border-radius: 16px;
+  background: transparent; color: var(--ink-2);
+  font: inherit; text-align: left; cursor: pointer;
+  transition: border-color 220ms ease, background-color 220ms ease, color 220ms ease, transform 220ms ease;
+}
+.stg__tab:hover { transform: translateY(-2px); }
+.stg__tab.is-active { border-color: var(--tone); background: var(--tone-soft); color: var(--ink); }
+.stg__tab:focus-visible { outline: 2px solid var(--tone); outline-offset: 3px; }
+.stg__tab-icon { flex: none; width: 44px; height: 44px; color: var(--tone); }
+.stg-icon { width: 100%; height: 100%; display: block; overflow: visible; }
+.stg__tab-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.stg__tab-num { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: var(--tone); }
+.stg__tab-label { font-size: clamp(18px, 1.7vw, 24px); font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.05; }
+/* + when closed, − when open */
+.stg__tab-toggle { position: relative; flex: none; width: 14px; height: 14px; margin-left: auto; color: var(--tone); }
+.stg__tab-toggle::before, .stg__tab-toggle::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px;
+  background: currentColor; border-radius: 2px; transition: transform 220ms ease, opacity 220ms ease;
+}
+.stg__tab-toggle::after { transform: rotate(90deg); }
+.stg__tab.is-active .stg__tab-toggle::after { transform: rotate(0deg); opacity: 0; }
+.stg__tab-progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--tone); }
+.stg__tab.is-active .stg__tab-progress { width: 100%; }
+.stg[data-auto="true"] .stg__tab.is-active .stg__tab-progress { animation: stg-progress var(--auto-ms) linear both; }
+@keyframes stg-progress { from { width: 0; } to { width: 100%; } }
+
+/* Icon motion: a slow idle on the open stage only */
+.stg-icon__move { transform-box: fill-box; transform-origin: center; }
+.stg__tab.is-active .stg-icon--discover .stg-icon__move { animation: stg-swing 3.2s ease-in-out infinite; }
+.stg__tab.is-active .stg-icon--design .stg-icon__move { animation: stg-pulse 2.4s ease-in-out infinite; }
+.stg__tab.is-active .stg-icon--build .stg-icon__move { animation: stg-drop 2.4s ease-in-out infinite; }
+.stg__tab.is-active .stg-icon--run .stg-icon__move { transform-box: view-box; animation: stg-spin 6s linear infinite; }
+@keyframes stg-swing { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+@keyframes stg-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+@keyframes stg-drop { 0%, 100% { transform: translateY(-5px); } 50% { transform: translateY(0); } }
+@keyframes stg-spin { to { transform: rotate(360deg); } }
+
+/* Panels share one grid cell, so the block keeps the height of the tallest
+   and nothing below jumps while the pointer moves across the stages. */
+.stg__panels { display: grid; margin-top: 14px; }
+.stg__panel {
+  grid-area: 1 / 1;
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 48px); align-items: stretch;
+  padding: clamp(22px, 2.6vw, 36px);
+  border: 1px solid var(--hairline-2); border-radius: 20px; background: var(--bg-2);
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity 320ms ease, transform 320ms ease, visibility 0s linear 320ms;
+}
+.stg__panel.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.stg__panel .feat__eyebrow { color: var(--tone); }
+.stg__title { margin: 8px 0 20px; font-size: clamp(24px, 2.6vw, 38px); line-height: 1.08; letter-spacing: -0.02em; font-weight: 400; color: var(--ink); }
+.stg__items { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.stg__items li { display: flex; flex-direction: column; gap: 3px; padding: 11px 0; border-top: 1px solid var(--hairline); }
+.stg__items .feat__item-title { font-size: 16px; line-height: 1.3; font-weight: 600; color: var(--ink); }
+.stg__items .feat__item-outcome { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.stg__body .svc-stage__more { margin-top: 20px; }
+.stg__art { margin: 0; border-radius: 14px; overflow: hidden; min-height: 220px; }
+.stg__art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@media (max-width: 1000px) {
+  .stg__tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stg__panel { grid-template-columns: 1fr; }
+  .stg__art { order: -1; min-height: 0; aspect-ratio: 16 / 7; }
+}
+@media (max-width: 640px) {
+  .stg__tab { padding: 14px; gap: 12px; }
+  .stg__tab-icon { width: 34px; height: 34px; }
+  .stg__tab-label { font-size: 16px; }
+  .stg__items { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stg__tab, .stg__panel { transition: none; }
+  .stg__tab:hover { transform: none; }
+  .stg__tab.is-active .stg-icon__move { animation: none; }
+}
