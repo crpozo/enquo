@@ -977,3 +977,18 @@
 @media (min-width: 901px) { .insight-grid[data-count="2"] { grid-template-columns: repeat(2, 1fr); } }
 /* Technology names without a logo: keep long ones off the tile edges. */
 .cd-techlogos li > span:only-child { padding: 0 12px; text-align: center; overflow-wrap: anywhere; }
+/* Demo: the fixed step bar sits on its own solid band (it used to be
+   transparent, so the page scrolled visibly through it), and the disabled
+   "next" buttons look disabled. */
+.demo-progress {
+  top: var(--nav-h, 96px);
+  left: 0;
+  right: 0;
+  padding: 12px var(--pad-x) 14px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--hairline);
+  box-shadow: 0 10px 24px -18px rgba(0, 0, 0, 0.45);
+}
+.demo-step__nav .btn[disabled] { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+.demo-step__nav .btn[disabled]:hover { transform: none; }
+.demo-step__nav .btn[disabled] .arrow { transform: none; }
