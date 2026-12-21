@@ -992,3 +992,15 @@
 .demo-step__nav .btn[disabled] { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
 .demo-step__nav .btn[disabled]:hover { transform: none; }
 .demo-step__nav .btn[disabled] .arrow { transform: none; }
+/* Nav: the theme toggle keeps its slot on the always-light pages, so the
+   bar's layout is identical on every page. */
+.nav__theme.nav__theme--off { visibility: hidden; pointer-events: none; }
+/* Nav: no hard line between the bar and a hero it floats over. */
+.nav.is-over-hero.is-scrolled,
+:root[data-theme="light"] .nav.is-over-hero.is-scrolled { border-bottom-color: transparent; }
+/* …and no flat band either: over a hero the scrolled bar keeps the same
+   top-down fade it has before scrolling, so its lower edge never shows. */
+.nav.is-over-hero.is-scrolled,
+:root[data-theme="light"] .nav.is-over-hero.is-scrolled {
+  background: linear-gradient(to bottom, rgba(10,10,15,0.85), rgba(10,10,15,0));
+}

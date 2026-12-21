@@ -74,10 +74,16 @@ export function Nav() {
     navigate((prefix || "/") + "#contact");
   };
 
-  const themeToggle = !lightNav && (
+  // On the always-light pages the toggle has nothing to switch, but it keeps
+  // its place in the bar (invisible, inert) so the menu sits in the same
+  // spot on every page instead of shifting when you move between them.
+  const themeToggle = (
     <button
       type="button"
-      className="nav__theme"
+      className={"nav__theme" + (lightNav ? " nav__theme--off" : "")}
+      disabled={lightNav}
+      aria-hidden={lightNav || undefined}
+      tabIndex={lightNav ? -1 : undefined}
       onClick={toggle}
       aria-label={theme === "dark" ? t("Switch to light mode") : t("Switch to dark mode")}
       title={theme === "dark" ? t("Light mode") : t("Dark mode")}
@@ -121,7 +127,7 @@ export function Nav() {
           </NavLink>
         ))}
         {/* On phones the theme toggle moves from the bar into the panel. */}
-        {themeToggle && <div className="nav__panel-tools">{themeToggle}</div>}
+        {!lightNav && <div className="nav__panel-tools">{themeToggle}</div>}
       </div>
 
       <div className="nav__cta">
